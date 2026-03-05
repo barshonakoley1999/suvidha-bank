@@ -1,0 +1,2419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suvidha Bank – Smart Banking for a Smarter India</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root {
+  --navy: #0A1628;
+  --navy2: #0D1F3C;
+  --teal: #00C9A7;
+  --teal2: #00A88A;
+  --gold: #F5A623;
+  --white: #FFFFFF;
+  --offwhite: #F4F7FC;
+  --gray: #8A9BB5;
+  --lightgray: #E8EEF7;
+  --danger: #FF5252;
+  --success: #00C9A7;
+  --card-bg: rgba(255,255,255,0.04);
+  --glass: rgba(255,255,255,0.07);
+  --shadow: 0 8px 40px rgba(0,0,0,0.18);
+  --radius: 16px;
+  --radius-sm: 8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy2); }
+::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+
+/* ── UTILITY ── */
+.hidden { display: none !important; }
+.section { padding: 90px 0; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.section-title { font-family: 'Playfair Display', serif; font-size: clamp(28px,4vw,44px); font-weight: 700; margin-bottom: 12px; }
+.section-sub { color: var(--gray); font-size: 17px; margin-bottom: 50px; }
+.teal { color: var(--teal); }
+.gold { color: var(--gold); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 28px; border-radius: 50px; font-size: 15px; font-weight: 600;
+  cursor: pointer; border: none; transition: all 0.3s ease; text-decoration: none;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-primary { background: linear-gradient(135deg,var(--teal),var(--teal2)); color: var(--navy); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,201,167,0.35); }
+.btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.3); }
+.btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+.btn-gold { background: linear-gradient(135deg,var(--gold),#e8921a); color: var(--navy); }
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,166,35,0.35); }
+.btn-sm { padding: 9px 20px; font-size: 13px; }
+
+.card {
+  background: var(--glass);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius);
+  padding: 28px;
+  backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+}
+.card:hover { border-color: rgba(0,201,167,0.3); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.25); }
+
+.badge {
+  display: inline-block; padding: 4px 12px; border-radius: 20px;
+  font-size: 12px; font-weight: 600; background: rgba(0,201,167,0.15); color: var(--teal);
+  border: 1px solid rgba(0,201,167,0.3); margin-bottom: 12px;
+}
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+
+.tag { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:2px; color:var(--teal); }
+
+/* ── NAVBAR ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(10,22,40,0.92); backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  transition: all 0.3s ease;
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: 1400px; margin: 0 auto; padding: 0 32px; height: 68px;
+}
+.logo {
+  display: flex; align-items: center; gap: 10px; cursor: pointer;
+  font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 900;
+  text-decoration: none; color: var(--white);
+}
+.logo-icon {
+  width: 38px; height: 38px; background: linear-gradient(135deg,var(--teal),var(--teal2));
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 900; color: var(--navy);
+}
+.nav-links {
+  display: flex; align-items: center; gap: 2px; list-style: none;
+}
+.nav-links li a {
+  color: rgba(255,255,255,0.75); text-decoration: none; font-size: 13.5px;
+  font-weight: 500; padding: 8px 12px; border-radius: 8px; cursor: pointer;
+  transition: all 0.2s; display: block;
+}
+.nav-links li a:hover, .nav-links li a.active { color: var(--teal); background: rgba(0,201,167,0.08); }
+.nav-actions { display: flex; gap: 10px; align-items: center; }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+.hamburger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: 0.3s; }
+
+/* ── PAGES ── */
+.page { display: none; min-height: 100vh; padding-top: 68px; }
+.page.active { display: block; }
+
+/* ── HOME ── */
+.hero {
+  position: relative; min-height: 92vh;
+  display: flex; align-items: center;
+  background: linear-gradient(135deg, #050e1f 0%, #0A1628 40%, #0d2544 100%);
+  overflow: hidden;
+}
+.hero-bg-pattern {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle at 20% 50%, rgba(0,201,167,0.06) 0%, transparent 60%),
+                    radial-gradient(circle at 80% 20%, rgba(245,166,35,0.05) 0%, transparent 50%);
+}
+.hero-grid {
+  position: absolute; inset: 0; opacity: 0.04;
+  background-image: linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-content {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: center;
+  max-width: 1200px; margin: 0 auto; padding: 60px 24px;
+  width: 100%;
+}
+.hero-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.hero-dot { width: 8px; height: 8px; background: var(--teal); border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(34px,5vw,64px); font-weight: 900;
+  line-height: 1.1; margin-bottom: 22px;
+}
+.hero h1 span { color: var(--teal); }
+.hero p { font-size: 17px; color: rgba(255,255,255,0.65); margin-bottom: 36px; max-width: 480px; }
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.hero-stats {
+  display: flex; gap: 32px; margin-top: 52px;
+  padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.08);
+}
+.hero-stat span { font-family: 'Playfair Display',serif; font-size: 28px; font-weight: 700; color: var(--teal); }
+.hero-stat p { font-size: 13px; color: var(--gray); }
+
+/* Hero image strip */
+.hero-image-strip {
+  position: absolute; inset: 0; z-index: 1;
+  overflow: hidden;
+}
+.hero-image-strip img {
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0.13; filter: saturate(0.6);
+}
+
+/* Dashboard preview */
+.dashboard-preview {
+  background: rgba(13,31,60,0.85); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px; padding: 24px; backdrop-filter: blur(20px);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+  animation: floatUp 1s ease-out;
+}
+@keyframes floatUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+.dp-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+.dp-header h4 { font-size:14px; color:var(--gray); }
+.dp-balance { font-family:'Playfair Display',serif; font-size:32px; font-weight:700; }
+.dp-balance small { font-size:14px; font-family:'DM Sans',sans-serif; color:var(--gray); }
+.dp-actions { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:16px 0; }
+.dp-action {
+  background: rgba(255,255,255,0.05); border-radius: 10px; padding: 12px 8px;
+  text-align: center; cursor: pointer; transition: 0.2s; border: 1px solid rgba(255,255,255,0.06);
+}
+.dp-action:hover { background: rgba(0,201,167,0.1); border-color:rgba(0,201,167,0.3); }
+.dp-action-icon { font-size: 20px; margin-bottom: 4px; }
+.dp-action p { font-size: 11px; color: var(--gray); }
+.dp-transactions { margin-top: 16px; }
+.dp-txn { display:flex; align-items:center; justify-content:space-between; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.05); }
+.dp-txn-left { display:flex; align-items:center; gap:10px; }
+.dp-txn-icon { width:36px;height:36px; border-radius:10px; display:flex;align-items:center;justify-content:center; font-size:16px; }
+.dp-txn p { font-size:13px; font-weight:500; }
+.dp-txn small { font-size:11px; color:var(--gray); }
+.dp-txn-amt { font-size:14px; font-weight:600; }
+.dp-txn-amt.cr { color:var(--teal); }
+.dp-txn-amt.dr { color:var(--danger); }
+
+/* Home feature cards */
+.home-features { padding: 80px 0; background: var(--navy2); }
+.feat-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap: 20px; margin-top: 50px; }
+.feat-card {
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+  border-radius: var(--radius); padding: 28px 22px; text-align: center;
+  cursor: pointer; transition: all 0.3s ease;
+}
+.feat-card:hover { background: rgba(0,201,167,0.08); border-color: rgba(0,201,167,0.3); transform:translateY(-6px); }
+.feat-card-icon { font-size: 38px; margin-bottom: 14px; }
+.feat-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+.feat-card p { font-size: 13px; color: var(--gray); }
+
+/* ── ABOUT ── */
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+.about-img { position:relative; }
+.about-img img { width:100%; border-radius:20px; object-fit:cover; height:420px; }
+.about-img-badge {
+  position:absolute; bottom:20px; right:20px;
+  background: rgba(10,22,40,0.9); backdrop-filter:blur(10px);
+  border:1px solid rgba(0,201,167,0.3); border-radius:14px; padding:16px 20px; text-align:center;
+}
+.about-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:36px; }
+.about-stat { text-align:center; padding:20px; background:rgba(255,255,255,0.04); border-radius:12px; border:1px solid rgba(255,255,255,0.07); }
+.about-stat h3 { font-family:'Playfair Display',serif; font-size:26px; color:var(--teal); }
+.about-stat p { font-size:12px; color:var(--gray); margin-top:4px; }
+
+/* ── ACCOUNTS ── */
+.account-tabs { display:flex; gap:12px; margin-bottom:40px; flex-wrap:wrap; }
+.account-tab {
+  padding:10px 22px; border-radius:50px; font-size:14px; font-weight:600;
+  cursor:pointer; border:2px solid rgba(255,255,255,0.15); color:rgba(255,255,255,0.7);
+  transition:all 0.3s; background:transparent;
+}
+.account-tab.active { background:var(--teal); border-color:var(--teal); color:var(--navy); }
+.account-detail { display:none; }
+.account-detail.active { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }
+.feature-list { list-style:none; }
+.feature-list li { padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.06); font-size:14px; color:rgba(255,255,255,0.8); display:flex;gap:10px;align-items:center; }
+.feature-list li::before { content:"✓"; color:var(--teal); font-weight:700; }
+.info-box { background:rgba(0,201,167,0.08); border:1px solid rgba(0,201,167,0.2); border-radius:12px; padding:20px; margin:20px 0; }
+.info-box h4 { color:var(--teal); margin-bottom:8px; }
+.info-box p { font-size:14px; color:rgba(255,255,255,0.75); }
+.mini-form input, .mini-form select {
+  width:100%; padding:12px 16px; background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.12); border-radius:10px; color:var(--white);
+  font-family:'DM Sans',sans-serif; font-size:14px; margin-bottom:12px;
+  outline:none; transition:border-color 0.2s;
+}
+.mini-form input:focus, .mini-form select:focus { border-color:var(--teal); }
+.mini-form input::placeholder { color:var(--gray); }
+.mini-form select option { background:var(--navy2); }
+
+/* ── LOANS ── */
+.loan-tabs { display:flex; gap:12px; margin-bottom:36px; flex-wrap:wrap; }
+.loan-tab {
+  padding:10px 22px; border-radius:50px; font-size:14px; font-weight:600;
+  cursor:pointer; border:2px solid rgba(255,255,255,0.15); color:rgba(255,255,255,0.7);
+  transition:all 0.3s; background:transparent;
+}
+.loan-tab.active { background:linear-gradient(135deg,var(--teal),var(--teal2)); border-color:transparent; color:var(--navy); }
+.loan-content { display:none; }
+.loan-content.active { display:grid; grid-template-columns:1fr 1fr; gap:40px; }
+.emi-calc { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:28px; }
+.emi-calc h3 { margin-bottom:20px; font-size:18px; }
+.emi-slider label { font-size:13px; color:var(--gray); display:flex;justify-content:space-between; margin-bottom:8px; }
+.emi-slider label span { color:var(--teal); font-weight:600; }
+.emi-slider input[type=range] { width:100%; -webkit-appearance:none; height:4px; background:rgba(255,255,255,0.15); border-radius:2px; outline:none; margin-bottom:20px; }
+.emi-slider input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:18px;height:18px; border-radius:50%; background:var(--teal); cursor:pointer; }
+.emi-result { background:linear-gradient(135deg,rgba(0,201,167,0.12),rgba(0,201,167,0.05)); border:1px solid rgba(0,201,167,0.25); border-radius:12px; padding:20px; margin-top:20px; }
+.emi-result h2 { font-family:'Playfair Display',serif; font-size:36px; color:var(--teal); }
+.emi-result p { font-size:13px; color:var(--gray); }
+.emi-breakdown { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+.emi-bd-item { background:rgba(255,255,255,0.05); border-radius:8px; padding:12px; }
+.emi-bd-item p { font-size:11px; color:var(--gray); }
+.emi-bd-item h4 { font-size:15px; font-weight:600; }
+
+/* ── CARDS ── */
+.cards-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:28px; }
+.bank-card {
+  border-radius:20px; padding:28px; position:relative; overflow:hidden;
+  min-height:180px; display:flex; flex-direction:column; justify-content:space-between;
+  cursor:pointer; transition:transform 0.3s;
+}
+.bank-card:hover { transform:scale(1.03) rotate(-1deg); }
+.bank-card-1 { background:linear-gradient(135deg,#0D2554,#1a3a72); border:1px solid rgba(255,255,255,0.15); }
+.bank-card-2 { background:linear-gradient(135deg,#1a1a2e,#16213e); border:1px solid rgba(245,166,35,0.3); }
+.bank-card-3 { background:linear-gradient(135deg,#0d3040,#0a5050); border:1px solid rgba(0,201,167,0.3); }
+.bank-card::before { content:''; position:absolute; top:-40px;right:-40px; width:160px;height:160px; border-radius:50%; background:rgba(255,255,255,0.04); }
+.bank-card::after { content:''; position:absolute; bottom:-30px;left:30px; width:100px;height:100px; border-radius:50%; background:rgba(255,255,255,0.03); }
+.bc-chip { width:36px;height:28px; border-radius:4px; background:linear-gradient(135deg,#d4a843,#f5c842); }
+.bc-num { font-family:'DM Mono',monospace; font-size:15px; letter-spacing:3px; }
+.bc-name { font-size:13px; font-weight:600; }
+.bc-expiry { font-size:11px; color:rgba(255,255,255,0.6); }
+.card-type-badge { font-size:18px; font-weight:900; font-family:'Playfair Display',serif; color:rgba(255,255,255,0.15); position:absolute;right:20px;top:20px;font-style:italic; }
+.card-benefits { margin-top:24px; }
+.benefit-tag { display:inline-block; padding:4px 10px; border-radius:20px; font-size:11px; font-weight:600; background:rgba(255,255,255,0.1); margin:4px 4px 4px 0; border:1px solid rgba(255,255,255,0.12); }
+
+/* ── FOREX ── */
+.rate-table { width:100%; border-collapse:collapse; margin-top:28px; }
+.rate-table th { background:rgba(0,201,167,0.1); color:var(--teal); font-size:12px; text-transform:uppercase; letter-spacing:1px; padding:12px 16px; text-align:left; }
+.rate-table td { padding:14px 16px; border-bottom:1px solid rgba(255,255,255,0.05); font-size:14px; }
+.rate-table tr:hover td { background:rgba(255,255,255,0.03); }
+.rate-up { color:#4ADE80; } .rate-dn { color:var(--danger); }
+
+/* ── DIGITAL ── */
+.digital-features { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; }
+.digital-feat {
+  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07);
+  border-radius:16px; padding:24px; transition:all 0.3s;
+}
+.digital-feat:hover { border-color:rgba(0,201,167,0.3); background:rgba(0,201,167,0.05); }
+.digital-icon { width:48px;height:48px; background:rgba(0,201,167,0.12); border-radius:12px; display:flex;align-items:center;justify-content:center; font-size:22px; margin-bottom:14px; }
+.digital-feat h3 { font-size:16px; margin-bottom:8px; }
+.digital-feat p { font-size:13px; color:var(--gray); }
+
+/* ── NEO BANKING ── */
+.neo-hero {
+  background: linear-gradient(135deg,#050e1f,#0a1f3c);
+  border-radius:24px; padding:60px 48px;
+  border:1px solid rgba(0,201,167,0.15); position:relative; overflow:hidden;
+}
+.neo-hero::before { content:''; position:absolute; top:0;right:0; width:400px;height:400px; background:radial-gradient(circle,rgba(0,201,167,0.08) 0%,transparent 70%); }
+.neo-features { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; margin-top:48px; }
+.neo-feat {
+  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07);
+  border-radius:14px; padding:22px; display:flex; gap:14px; align-items:flex-start;
+}
+.neo-feat-icon { font-size:24px; flex-shrink:0; margin-top:2px; }
+.neo-feat h4 { font-size:14px; font-weight:600; margin-bottom:6px; }
+.neo-feat p { font-size:12px; color:var(--gray); }
+
+/* ── SMART TOOLS ── */
+.tools-tabs { display:flex; gap:12px; margin-bottom:40px; flex-wrap:wrap; }
+.tool-tab {
+  padding:10px 22px; border-radius:50px; font-size:14px; font-weight:600;
+  cursor:pointer; border:2px solid rgba(255,255,255,0.15); color:rgba(255,255,255,0.7);
+  transition:all 0.3s; background:transparent;
+}
+.tool-tab.active { background:var(--gold); border-color:var(--gold); color:var(--navy); }
+.tool-content { display:none; }
+.tool-content.active { display:block; }
+
+/* SuviScore gauge */
+.gauge-container { text-align:center; padding:20px; }
+.gauge-wrap { position:relative; width:220px; height:220px; margin:0 auto 20px; }
+.gauge-score { position:absolute; top:50%;left:50%; transform:translate(-50%,-50%); text-align:center; }
+.gauge-score h2 { font-family:'Playfair Display',serif; font-size:48px; color:var(--teal); }
+.gauge-score p { font-size:12px; color:var(--gray); }
+.score-factors { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:24px; }
+.score-factor { background:rgba(255,255,255,0.04); border-radius:10px; padding:14px; }
+.score-factor label { font-size:12px; color:var(--gray); }
+.score-bar { height:6px; background:rgba(255,255,255,0.1); border-radius:3px; margin:8px 0; overflow:hidden; }
+.score-bar-fill { height:100%; border-radius:3px; background:linear-gradient(90deg,var(--teal),var(--teal2)); transition:width 1s ease; }
+
+/* Tracker */
+.tracker-grid { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start; }
+.tracker-inputs { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:24px; }
+.tracker-input-row { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+.tracker-input-row label { width:80px; font-size:13px; color:var(--gray); }
+.tracker-input-row input { flex:1; padding:10px 14px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.1); border-radius:8px; color:var(--white); font-family:'DM Sans',sans-serif; font-size:14px; outline:none; }
+.tracker-input-row input:focus { border-color:var(--teal); }
+.tracker-total { background:rgba(0,201,167,0.1); border:1px solid rgba(0,201,167,0.2); border-radius:10px; padding:14px; margin-top:16px; text-align:center; }
+.tracker-total h3 { font-family:'Playfair Display',serif; font-size:24px; color:var(--teal); }
+
+/* GharSakhi */
+.ghars-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+.ghars-card { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07); border-radius:16px; padding:24px; }
+.ghars-card h3 { font-size:16px; margin-bottom:16px; display:flex;gap:8px;align-items:center; }
+.envelope { background:rgba(245,166,35,0.08); border:1px solid rgba(245,166,35,0.2); border-radius:10px; padding:14px; margin-bottom:10px; display:flex;justify-content:space-between;align-items:center; }
+.envelope h4 { font-size:14px; font-weight:600; }
+.envelope .env-amt { font-family:'DM Mono',monospace; color:var(--gold); font-size:15px; }
+.env-bar { height:4px; background:rgba(255,255,255,0.1); border-radius:2px; margin-top:8px; overflow:hidden; }
+.env-bar-fill { height:100%; background:linear-gradient(90deg,var(--gold),#e8921a); border-radius:2px; }
+
+/* ── NET BANKING ── */
+.netbank-overlay {
+  display:none; position:fixed; inset:0; z-index:2000;
+  background:rgba(5,10,20,0.95); backdrop-filter:blur(10px);
+  overflow-y:auto;
+}
+.netbank-overlay.active { display:block; }
+.netbank-inner { max-width:1100px; margin:0 auto; padding:24px; }
+.netbank-header {
+  display:flex; align-items:center; justify-content:space-between;
+  background:rgba(255,255,255,0.04); border-radius:14px; padding:16px 24px;
+  border:1px solid rgba(255,255,255,0.07); margin-bottom:24px;
+}
+.netbank-user { display:flex;align-items:center;gap:12px; }
+.nb-avatar { width:42px;height:42px; border-radius:50%; background:linear-gradient(135deg,var(--teal),var(--teal2)); display:flex;align-items:center;justify-content:center; font-weight:700; font-size:16px; color:var(--navy); }
+.nb-close { cursor:pointer; padding:8px 16px; border-radius:8px; background:rgba(255,255,255,0.07); border:none; color:var(--white); font-family:'DM Sans',sans-serif; font-size:14px; transition:0.2s; }
+.nb-close:hover { background:rgba(255,82,82,0.2); color:var(--danger); }
+.netbank-grid { display:grid; grid-template-columns:260px 1fr; gap:20px; }
+.nb-sidebar { display:flex; flex-direction:column; gap:6px; }
+.nb-nav-item {
+  padding:12px 16px; border-radius:10px; cursor:pointer; display:flex;align-items:center;gap:10px;
+  font-size:14px; color:rgba(255,255,255,0.7); transition:all 0.2s; border:1px solid transparent;
+}
+.nb-nav-item:hover { background:rgba(255,255,255,0.05); color:var(--white); }
+.nb-nav-item.active { background:rgba(0,201,167,0.12); color:var(--teal); border-color:rgba(0,201,167,0.2); }
+.nb-panel { display:none; }
+.nb-panel.active { display:block; }
+.nb-balance-card {
+  background:linear-gradient(135deg,#0D2554,#1a3a72); border-radius:16px; padding:28px;
+  display:flex;justify-content:space-between;align-items:center; margin-bottom:20px;
+  border:1px solid rgba(255,255,255,0.1);
+}
+.nb-bal-main h1 { font-family:'Playfair Display',serif; font-size:40px; }
+.nb-bal-main p { color:var(--gray); font-size:13px; }
+.nb-bal-account { text-align:right; }
+.nb-bal-account p { color:var(--gray); font-size:12px; }
+.nb-bal-account h4 { font-family:'DM Mono',monospace; font-size:15px; }
+.nb-quick-actions { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:24px; }
+.nb-qa {
+  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07);
+  border-radius:12px; padding:16px; text-align:center; cursor:pointer; transition:all 0.2s;
+}
+.nb-qa:hover { background:rgba(0,201,167,0.1); border-color:rgba(0,201,167,0.3); }
+.nb-qa-icon { font-size:24px; margin-bottom:6px; }
+.nb-qa p { font-size:12px; color:var(--gray); }
+.nb-sections { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.nb-section-card { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07); border-radius:14px; padding:20px; }
+.nb-section-card h3 { font-size:15px; margin-bottom:16px; display:flex;justify-content:space-between; }
+.nb-txn { display:flex;justify-content:space-between;align-items:center; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.05); }
+.nb-txn p { font-size:13px; font-weight:500; }
+.nb-txn small { font-size:11px; color:var(--gray); }
+.nb-txn span { font-size:13px; font-weight:600; }
+.nb-txn span.cr { color:var(--teal); }
+.nb-txn span.dr { color:var(--danger); }
+
+/* Transfer form */
+.transfer-form { max-width:520px; }
+.form-group { margin-bottom:16px; }
+.form-group label { font-size:13px; color:var(--gray); display:block; margin-bottom:6px; }
+.form-group input, .form-group select {
+  width:100%; padding:13px 16px; background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.12); border-radius:10px; color:var(--white);
+  font-family:'DM Sans',sans-serif; font-size:14px; outline:none; transition:border-color 0.2s;
+}
+.form-group input:focus, .form-group select:focus { border-color:var(--teal); }
+.form-group select option { background:var(--navy2); }
+.transfer-success {
+  display:none; text-align:center; padding:40px;
+}
+.transfer-success .tick { font-size:60px; }
+.transfer-success h2 { font-family:'Playfair Display',serif; font-size:28px; margin:16px 0 8px; color:var(--teal); }
+
+/* ── SUPPORT ── */
+.faq-item { border-bottom:1px solid rgba(255,255,255,0.07); }
+.faq-q { padding:18px 0; cursor:pointer; display:flex;justify-content:space-between;align-items:center; font-size:15px; font-weight:500; }
+.faq-q span { color:var(--teal); font-size:20px; transition:transform 0.3s; }
+.faq-a { display:none; padding:0 0 18px; font-size:14px; color:var(--gray); }
+.faq-item.open .faq-a { display:block; }
+.faq-item.open .faq-q span { transform:rotate(45deg); }
+
+.support-channels { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; margin-bottom:48px; }
+.support-channel { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07); border-radius:14px; padding:24px; text-align:center; transition:all 0.3s; }
+.support-channel:hover { border-color:rgba(0,201,167,0.3); transform:translateY(-4px); }
+.support-channel-icon { font-size:36px; margin-bottom:12px; }
+.support-channel h3 { font-size:15px; margin-bottom:6px; }
+.support-channel p { font-size:12px; color:var(--gray); }
+
+/* ── CONTACT ── */
+.contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+.contact-form input, .contact-form textarea {
+  width:100%; padding:13px 16px; background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.12); border-radius:10px; color:var(--white);
+  font-family:'DM Sans',sans-serif; font-size:14px; outline:none; margin-bottom:14px;
+  transition:border-color 0.2s;
+}
+.contact-form input:focus, .contact-form textarea:focus { border-color:var(--teal); }
+.contact-form input::placeholder, .contact-form textarea::placeholder { color:var(--gray); }
+.contact-form textarea { height:120px; resize:vertical; }
+.contact-info-item { display:flex;gap:14px;align-items:flex-start; padding:18px 0; border-bottom:1px solid rgba(255,255,255,0.07); }
+.contact-info-icon { width:44px;height:44px; background:rgba(0,201,167,0.1); border-radius:10px; display:flex;align-items:center;justify-content:center; font-size:20px; flex-shrink:0; }
+.contact-info-item h4 { font-size:14px; margin-bottom:4px; }
+.contact-info-item p { font-size:13px; color:var(--gray); }
+
+/* ── FOOTER ── */
+footer {
+  background:rgba(5,10,20,0.95); border-top:1px solid rgba(255,255,255,0.07); padding:60px 0 24px;
+}
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; margin-bottom:48px; }
+.footer-brand p { font-size:13px; color:var(--gray); margin:16px 0 20px; max-width:260px; }
+.footer-social { display:flex; gap:10px; }
+.social-btn { width:36px;height:36px; border-radius:8px; background:rgba(255,255,255,0.07); display:flex;align-items:center;justify-content:center; cursor:pointer; font-size:16px; transition:0.2s; border:none; color:var(--white); }
+.social-btn:hover { background:rgba(0,201,167,0.2); }
+.footer-col h4 { font-size:13px; font-weight:700; color:var(--white); text-transform:uppercase; letter-spacing:1px; margin-bottom:16px; }
+.footer-col a { display:block; font-size:13px; color:var(--gray); text-decoration:none; margin-bottom:10px; transition:color 0.2s; cursor:pointer; }
+.footer-col a:hover { color:var(--teal); }
+.footer-bottom { border-top:1px solid rgba(255,255,255,0.07); padding-top:24px; display:flex;justify-content:space-between;align-items:center; }
+.footer-bottom p { font-size:12px; color:var(--gray); }
+.footer-bottom-links { display:flex; gap:20px; }
+.footer-bottom-links a { font-size:12px; color:var(--gray); text-decoration:none; cursor:pointer; }
+.footer-bottom-links a:hover { color:var(--teal); }
+
+/* REGD badge */
+.rbi-badge { display:inline-flex;align-items:center;gap:6px; padding:6px 12px; background:rgba(0,201,167,0.08); border:1px solid rgba(0,201,167,0.2); border-radius:20px; font-size:11px; color:var(--teal); margin-top:12px; }
+
+/* ── MOBILE ── */
+@media(max-width:900px) {
+  .nav-links { display:none; flex-direction:column; position:fixed; top:68px; left:0;right:0; background:rgba(10,22,40,0.98); padding:20px; gap:4px; }
+  .nav-links.open { display:flex; }
+  .hamburger { display:flex; }
+  .hero-content { grid-template-columns:1fr; }
+  .dashboard-preview { display:none; }
+  .about-grid, .account-detail.active, .loan-content.active, .contact-grid, .tracker-grid, .ghars-grid, .nb-sections, .netbank-grid { grid-template-columns:1fr; }
+  .grid-2,.grid-3,.grid-4 { grid-template-columns:1fr 1fr; }
+  .footer-grid { grid-template-columns:1fr 1fr; }
+  .nb-quick-actions { grid-template-columns:repeat(2,1fr); }
+  .hero-stats { gap:20px; }
+  .neo-hero { padding:36px 24px; }
+}
+@media(max-width:560px) {
+  .grid-2,.grid-3,.grid-4 { grid-template-columns:1fr; }
+  .footer-grid { grid-template-columns:1fr; }
+  .emi-breakdown,.score-factors { grid-template-columns:1fr; }
+}
+
+/* ── ANIMATED ENTRY ── */
+.fade-in { opacity:0; transform:translateY(20px); transition:opacity 0.6s ease, transform 0.6s ease; }
+.fade-in.visible { opacity:1; transform:none; }
+
+/* Photo strip responsive */
+@media(max-width:700px) {
+  .photo-strip-grid { grid-template-columns: 1fr !important; height:auto !important; }
+  .photo-strip-grid > div { height:160px; }
+}
+
+/* ticker */
+.ticker-wrap { background:rgba(0,201,167,0.08); border-top:1px solid rgba(0,201,167,0.15); border-bottom:1px solid rgba(0,201,167,0.15); padding:10px 0; overflow:hidden; white-space:nowrap; }
+.ticker-inner { display:inline-flex; gap:60px; animation:ticker 30s linear infinite; }
+.ticker-inner:hover { animation-play-state:paused; }
+@keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.ticker-item { font-size:13px; font-family:'DM Mono',monospace; display:flex;align-items:center;gap:8px; }
+.ticker-item .up { color:#4ADE80; } .ticker-item .dn { color:var(--danger); }
+
+/* chat widget */
+.chat-fab {
+  position:fixed; bottom:28px; right:28px; z-index:999;
+  width:56px;height:56px; border-radius:50%; background:linear-gradient(135deg,var(--teal),var(--teal2));
+  display:flex;align-items:center;justify-content:center; cursor:pointer; border:none;
+  box-shadow:0 8px 24px rgba(0,201,167,0.4); font-size:24px; transition:transform 0.3s;
+}
+.chat-fab:hover { transform:scale(1.1); }
+.chat-popup {
+  display:none; position:fixed; bottom:96px;right:28px; z-index:999;
+  width:300px; background:var(--navy2); border:1px solid rgba(255,255,255,0.1);
+  border-radius:16px; overflow:hidden; box-shadow:0 16px 40px rgba(0,0,0,0.4);
+}
+.chat-popup.open { display:block; }
+.chat-header { background:linear-gradient(135deg,var(--teal),var(--teal2)); padding:14px 16px; display:flex;justify-content:space-between;align-items:center; }
+.chat-header h4 { color:var(--navy); font-size:15px; }
+.chat-header span { color:var(--navy); cursor:pointer; font-size:18px; }
+.chat-body { padding:16px; height:180px; overflow-y:auto; }
+.chat-msg { background:rgba(255,255,255,0.06); border-radius:10px; padding:10px 12px; font-size:13px; margin-bottom:10px; }
+.chat-msg.bot { margin-right:20px; }
+.chat-msg.user { margin-left:20px; background:rgba(0,201,167,0.1); text-align:right; }
+.chat-input { display:flex; border-top:1px solid rgba(255,255,255,0.07); }
+.chat-input input { flex:1; padding:12px; background:transparent; border:none; color:var(--white); font-family:'DM Sans',sans-serif; font-size:13px; outline:none; }
+.chat-input button { padding:0 14px; background:var(--teal); border:none; color:var(--navy); cursor:pointer; font-weight:700; }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="logo" onclick="navigate('home')">
+      <div class="logo-icon">S</div>
+      Suvidha Bank
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a onclick="navigate('home')" class="active">Home</a></li>
+      <li><a onclick="navigate('about')">About Us</a></li>
+      <li><a onclick="navigate('accounts')">Accounts</a></li>
+      <li><a onclick="navigate('loans')">Loans</a></li>
+      <li><a onclick="navigate('cards')">Cards</a></li>
+      <li><a onclick="navigate('forex')">Forex</a></li>
+      <li><a onclick="navigate('digital')">Digital Banking</a></li>
+      <li><a onclick="navigate('neo')">Suvi Neo</a></li>
+      <li><a onclick="navigate('tools')">Smart Tools</a></li>
+      <li><a onclick="openNetBank()">Net Banking</a></li>
+      <li><a onclick="navigate('support')">Support</a></li>
+      <li><a onclick="navigate('contact')">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn btn-outline btn-sm" onclick="openNetBank()">Login</button>
+      <button class="btn btn-primary btn-sm" onclick="navigate('accounts')">Open Account</button>
+      <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════ HOME PAGE ══════════════════════ -->
+<div id="page-home" class="page active">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-image-strip">
+      <img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=1600&q=80" alt="Indian digital banking mobile payment">
+    </div>
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-eyebrow">
+          <div class="hero-dot"></div>
+          <span style="font-size:13px;color:var(--teal);font-weight:600;letter-spacing:1px;">RBI REGULATED · EST. 2010</span>
+        </div>
+        <h1>Suvidha Bank – <span>Smart Banking</span> for a Smarter India</h1>
+        <p>A next-generation digital bank combining traditional banking strength with modern fintech innovation. Trusted by 2 million+ Indians.</p>
+        <div class="hero-btns">
+          <button class="btn btn-primary" onclick="navigate('accounts')">🏦 Open Account</button>
+          <button class="btn btn-outline" onclick="openNetBank()">🔐 Net Banking</button>
+          <button class="btn btn-gold" onclick="navigate('digital')">✨ Explore Digital</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><span>2M+</span><p>Happy Customers</p></div>
+          <div class="hero-stat"><span>₹45K Cr</span><p>Assets Under Management</p></div>
+          <div class="hero-stat"><span>850+</span><p>Branches Pan India</p></div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <!-- Indian mobile banking photo -->
+        <div style="position:relative;margin-bottom:16px;border-radius:16px;overflow:hidden;height:160px;border:1px solid rgba(0,201,167,0.2);">
+          <img src="https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=800&q=80" 
+               alt="Indian professional using Suvidha Bank mobile app"
+               style="width:100%;height:100%;object-fit:cover;object-position:center 30%;">
+          <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,22,40,0.75) 0%,rgba(10,22,40,0.1) 60%);display:flex;align-items:center;padding:20px;">
+            <div>
+              <div style="font-size:11px;font-weight:700;color:var(--teal);letter-spacing:1px;margin-bottom:4px;">SUVIDHA BANK APP</div>
+              <div style="font-size:15px;font-weight:700;">Banking in <span style="color:var(--teal)">Your Hands</span></div>
+              <div style="font-size:11px;color:rgba(255,255,255,0.6);margin-top:4px;">Rated 4.8★ · 10M+ Downloads</div>
+            </div>
+          </div>
+        </div>
+        <div class="dashboard-preview">
+          <div class="dp-header">
+            <div>
+              <p>Good Morning, Priya 👋</p>
+              <p style="font-size:11px;color:var(--gray)">Last login: Today, 9:42 AM</p>
+            </div>
+            <div style="background:rgba(0,201,167,0.15);border-radius:8px;padding:4px 10px;font-size:12px;color:var(--teal)">● Live</div>
+          </div>
+          <div style="background:linear-gradient(135deg,#0D2554,#1a3a72);border-radius:14px;padding:20px;margin-bottom:16px;">
+            <p style="font-size:12px;color:rgba(255,255,255,0.5)">Total Balance</p>
+            <div class="dp-balance">₹2,84,560 <small>.50</small></div>
+            <p style="font-size:11px;color:var(--teal);margin-top:8px;">↑ ₹12,400 this month</p>
+          </div>
+          <div class="dp-actions">
+            <div class="dp-action"><div class="dp-action-icon">📤</div><p>Transfer</p></div>
+            <div class="dp-action"><div class="dp-action-icon">💳</div><p>Pay Bills</p></div>
+            <div class="dp-action"><div class="dp-action-icon">📊</div><p>Invest</p></div>
+            <div class="dp-action"><div class="dp-action-icon">🌍</div><p>Forex</p></div>
+          </div>
+          <div class="dp-transactions">
+            <p style="font-size:12px;color:var(--gray);margin-bottom:8px;">Recent Transactions</p>
+            <div class="dp-txn">
+              <div class="dp-txn-left">
+                <div class="dp-txn-icon" style="background:rgba(74,222,128,0.1)">🛒</div>
+                <div><p>Swiggy Order</p><small>Food & Dining</small></div>
+              </div>
+              <span class="dp-txn-amt dr">−₹340</span>
+            </div>
+            <div class="dp-txn">
+              <div class="dp-txn-left">
+                <div class="dp-txn-icon" style="background:rgba(0,201,167,0.1)">💰</div>
+                <div><p>Salary Credit</p><small>HDFC Payroll</small></div>
+              </div>
+              <span class="dp-txn-amt cr">+₹85,000</span>
+            </div>
+            <div class="dp-txn">
+              <div class="dp-txn-left">
+                <div class="dp-txn-icon" style="background:rgba(245,166,35,0.1)">🏠</div>
+                <div><p>Rent Transfer</p><small>IMPS</small></div>
+              </div>
+              <span class="dp-txn-amt dr">−₹22,000</span>
+            </div>
+          </div>
+        </div><!-- end dashboard-preview -->
+      </div><!-- end hero-right -->
+    </div>
+  </section>
+
+  <!-- Ticker -->
+  <div class="ticker-wrap">
+    <div class="ticker-inner">
+      <span class="ticker-item">USD/INR <strong>83.42</strong> <span class="dn">▼ 0.12</span></span>
+      <span class="ticker-item">EUR/INR <strong>90.15</strong> <span class="up">▲ 0.08</span></span>
+      <span class="ticker-item">GBP/INR <strong>105.80</strong> <span class="up">▲ 0.22</span></span>
+      <span class="ticker-item">SENSEX <strong>74,620</strong> <span class="up">▲ 312</span></span>
+      <span class="ticker-item">NIFTY <strong>22,640</strong> <span class="up">▲ 96</span></span>
+      <span class="ticker-item">SBI FD Rate <strong>6.5%</strong> <span class="up">▲</span></span>
+      <span class="ticker-item">Gold <strong>₹72,450/10g</strong> <span class="dn">▼ 120</span></span>
+      <span class="ticker-item">USD/INR <strong>83.42</strong> <span class="dn">▼ 0.12</span></span>
+      <span class="ticker-item">EUR/INR <strong>90.15</strong> <span class="up">▲ 0.08</span></span>
+      <span class="ticker-item">GBP/INR <strong>105.80</strong> <span class="up">▲ 0.22</span></span>
+      <span class="ticker-item">SENSEX <strong>74,620</strong> <span class="up">▲ 312</span></span>
+      <span class="ticker-item">NIFTY <strong>22,640</strong> <span class="up">▲ 96</span></span>
+      <span class="ticker-item">Gold <strong>₹72,450/10g</strong> <span class="dn">▼ 120</span></span>
+    </div>
+  </div>
+
+  <!-- Feature Cards -->
+  <section class="home-features">
+    <div class="container">
+      <div class="tag" style="margin-bottom:12px;">EVERYTHING YOU NEED</div>
+      <h2 class="section-title">Banking Reimagined <span class="teal">for India</span></h2>
+      <p class="section-sub">From savings to smart investments — all in one place.</p>
+      <div class="feat-cards">
+        <div class="feat-card" onclick="navigate('accounts')">
+          <div class="feat-card-icon">🏦</div>
+          <h3>Savings Accounts</h3>
+          <p>High-yield savings with up to 7% interest per annum</p>
+        </div>
+        <div class="feat-card" onclick="navigate('loans')">
+          <div class="feat-card-icon">🏠</div>
+          <h3>Loans</h3>
+          <p>Home, personal, car & education loans at competitive rates</p>
+        </div>
+        <div class="feat-card" onclick="navigate('cards')">
+          <div class="feat-card-icon">💳</div>
+          <h3>Cards</h3>
+          <p>Premium debit & credit cards with cashback and rewards</p>
+        </div>
+        <div class="feat-card" onclick="navigate('forex')">
+          <div class="feat-card-icon">🌍</div>
+          <h3>Forex Services</h3>
+          <p>Best rates for international transfers and travel cards</p>
+        </div>
+        <div class="feat-card" onclick="navigate('digital')">
+          <div class="feat-card-icon">📱</div>
+          <h3>Digital Banking</h3>
+          <p>UPI, net banking, mobile app and bill payments</p>
+        </div>
+        <div class="feat-card" onclick="navigate('neo')">
+          <div class="feat-card-icon">🤖</div>
+          <h3>Suvi Neo</h3>
+          <p>AI-powered banking with smart financial insights</p>
+        </div>
+        <div class="feat-card" onclick="navigate('tools')">
+          <div class="feat-card-icon">📊</div>
+          <h3>Smart Tools</h3>
+          <p>SuviScore, expense tracker and household planner</p>
+        </div>
+        <div class="feat-card" onclick="navigate('support')">
+          <div class="feat-card-icon">🎯</div>
+          <h3>24×7 Support</h3>
+          <p>Dedicated support via chat, call and branches</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Suvidha -->
+  <section class="section">
+    <div class="container">
+      <div class="tag" style="margin-bottom:12px;">WHY CHOOSE US</div>
+      <h2 class="section-title">Built for <span class="teal">Every Indian</span></h2>
+      <p class="section-sub">Whether you're a salaried professional, homemaker, entrepreneur or student — we have solutions for you.</p>
+      <div class="grid-3" style="gap:24px;">
+        <div class="card" style="text-align:center;">
+          <div style="font-size:40px;margin-bottom:16px;">🔒</div>
+          <h3 style="margin-bottom:10px;">Bank-Grade Security</h3>
+          <p style="font-size:13px;color:var(--gray);">256-bit SSL encryption, 2FA, and biometric authentication for every transaction.</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:40px;margin-bottom:16px;">⚡</div>
+          <h3 style="margin-bottom:10px;">Instant Everything</h3>
+          <p style="font-size:13px;color:var(--gray);">Open account in 5 minutes. Transfer money in seconds. Support in under 2 minutes.</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:40px;margin-bottom:16px;">🇮🇳</div>
+          <h3 style="margin-bottom:10px;">Made for India</h3>
+          <p style="font-size:13px;color:var(--gray);">Designed around Indian financial habits, languages, and regulatory requirements.</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:40px;margin-bottom:16px;">💡</div>
+          <h3 style="margin-bottom:10px;">AI Insights</h3>
+          <p style="font-size:13px;color:var(--gray);">Smart spending analysis and financial coaching powered by machine learning.</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:40px;margin-bottom:16px;">🎁</div>
+          <h3 style="margin-bottom:10px;">Rewards & Offers</h3>
+          <p style="font-size:13px;color:var(--gray);">Cashback, vouchers, and partner offers worth thousands of rupees every month.</p>
+        </div>
+        <div class="card" style="text-align:center;">
+          <div style="font-size:40px;margin-bottom:16px;">🌐</div>
+          <h3 style="margin-bottom:10px;">Global Banking</h3>
+          <p style="font-size:13px;color:var(--gray);">International debit cards, multi-currency accounts, and competitive forex rates.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Indian Banking Lifestyle Photo Strip -->
+  <section style="padding:0;background:var(--navy2);">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;height:280px;">
+      <!-- Photo 1: Indian woman UPI payment -->
+      <div style="position:relative;overflow:hidden;">
+        <img src="https://images.unsplash.com/photo-1601597111158-2fceff292cdc?w=600&q=80"
+             alt="Indian woman making UPI payment"
+             style="width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:brightness(0.75);">
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(transparent,rgba(10,22,40,0.9));">
+          <div style="font-size:11px;color:var(--teal);font-weight:700;letter-spacing:1px;">UPI PAYMENTS</div>
+          <div style="font-size:14px;font-weight:600;margin-top:4px;">Instant. Cashback. Every time.</div>
+        </div>
+      </div>
+      <!-- Photo 2: Indian family with tablet/finance planning -->
+      <div style="position:relative;overflow:hidden;border-left:2px solid rgba(0,201,167,0.2);border-right:2px solid rgba(0,201,167,0.2);">
+        <img src="https://images.unsplash.com/photo-1609220136736-443140cffec6?w=600&q=80"
+             alt="Indian family planning finances"
+             style="width:100%;height:100%;object-fit:cover;object-position:center 40%;filter:brightness(0.75);">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,201,167,0.15) 0%,transparent 60%);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;">
+          <div>
+            <div style="font-size:32px;margin-bottom:8px;">🏦</div>
+            <div style="font-size:13px;font-weight:700;color:var(--white);">Banking for Every Indian Family</div>
+          </div>
+        </div>
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(transparent,rgba(10,22,40,0.9));">
+          <div style="font-size:11px;color:var(--gold);font-weight:700;letter-spacing:1px;">FAMILY BANKING</div>
+          <div style="font-size:14px;font-weight:600;margin-top:4px;">Plan together, grow together.</div>
+        </div>
+      </div>
+      <!-- Photo 3: Indian professional net banking -->
+      <div style="position:relative;overflow:hidden;">
+        <img src="https://images.unsplash.com/photo-1664575602276-acd073f104c1?w=600&q=80"
+             alt="Indian professional using net banking"
+             style="width:100%;height:100%;object-fit:cover;object-position:center top;filter:brightness(0.75);">
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(transparent,rgba(10,22,40,0.9));">
+          <div style="font-size:11px;color:var(--teal);font-weight:700;letter-spacing:1px;">NET BANKING</div>
+          <div style="font-size:14px;font-weight:600;margin-top:4px;">Full control. Always secure.</div>
+        </div>
+      </div>
+    </div>
+    <!-- Caption bar below the photo strip -->
+    <div style="background:linear-gradient(135deg,rgba(0,201,167,0.12),rgba(0,168,138,0.05));border-top:1px solid rgba(0,201,167,0.2);padding:28px 24px;text-align:center;">
+      <div class="tag" style="margin-bottom:10px;">FOR EVERY INDIAN</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(22px,3.5vw,40px);font-weight:900;margin-bottom:10px;">Banking Built on <span class="teal">Trust</span> &amp; <span class="gold">Technology</span></h2>
+      <p style="font-size:15px;color:rgba(255,255,255,0.65);max-width:520px;margin:0 auto 20px;">From your first salary to your family's future — Suvidha Bank walks every step with you.</p>
+      <button class="btn btn-primary" onclick="navigate('accounts')">🚀 Start Banking Today</button>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section style="padding:60px 0;background:linear-gradient(135deg,rgba(0,201,167,0.1),rgba(0,168,138,0.05));border-top:1px solid rgba(0,201,167,0.15);border-bottom:1px solid rgba(0,201,167,0.15);">
+    <div class="container" style="text-align:center;">
+      <h2 class="section-title">Ready to Start Your <span class="teal">Smart Banking Journey?</span></h2>
+      <p class="section-sub">Join 2 million+ Indians who trust Suvidha Bank for their financial future.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="navigate('accounts')">🚀 Open Free Account</button>
+        <button class="btn btn-outline" onclick="navigate('loans')">Calculate EMI</button>
+        <button class="btn btn-gold" onclick="navigate('tools')">Try Smart Tools</button>
+      </div>
+      <div class="rbi-badge">🏛️ Regulated by Reserve Bank of India | DICGC Insured up to ₹5 Lakhs</div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════ ABOUT PAGE ══════════════════════ -->
+<div id="page-about" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="tag" style="margin-bottom:12px;">OUR STORY</div>
+      <div class="about-grid">
+        <div>
+          <h2 class="section-title">Banking with <span class="teal">Purpose & Passion</span></h2>
+          <p style="color:var(--gray);font-size:15px;margin-bottom:24px;">Founded in 2010 in Mumbai, Suvidha Bank was born with a single mission — to make intelligent financial tools accessible to every Indian household, from metropolitans to tier-3 cities.</p>
+          <p style="color:var(--gray);font-size:15px;margin-bottom:24px;">We believe banking should be simple, accessible, and empowering. Today, with over 2 million customers, 850 branches, and a fully digital platform, we are India's fastest growing neo-bank.</p>
+          <div class="info-box">
+            <h4>🎯 Our Mission</h4>
+            <p>Making intelligent financial tools accessible to every Indian household — from Connaught Place to Coimbatore.</p>
+          </div>
+          <div class="about-stats">
+            <div class="about-stat"><h3>2M+</h3><p>Customers Served</p></div>
+            <div class="about-stat"><h3>850+</h3><p>Branches</p></div>
+            <div class="about-stat"><h3>₹45K Cr</h3><p>Assets</p></div>
+          </div>
+        </div>
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1664575602276-acd073f104c1?w=600&q=80" alt="Indian banking professionals at work" style="width:100%;border-radius:20px;height:400px;object-fit:cover;object-position:center top;">
+          <div class="about-img-badge">
+            <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--teal)">Est. 2010</div>
+            <div style="font-size:12px;color:var(--gray)">Mumbai, India</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:80px;">
+        <h2 class="section-title" style="margin-bottom:40px;">Our <span class="teal">Leadership</span></h2>
+        <div class="grid-3">
+          <div class="card" style="text-align:center;">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80" style="width:80px;height:80px;border-radius:50%;object-fit:cover;margin-bottom:14px;border:3px solid rgba(0,201,167,0.3);object-position:center top;">
+            <h3 style="font-size:17px;margin-bottom:4px;">Vikram Anand Rao</h3>
+            <p style="font-size:12px;color:var(--teal);margin-bottom:10px;">Managing Director & CEO</p>
+            <p style="font-size:13px;color:var(--gray);">25+ years in Indian banking. Former EVP at HDFC Bank.</p>
+          </div>
+          <div class="card" style="text-align:center;">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=200&q=80" style="width:80px;height:80px;border-radius:50%;object-fit:cover;margin-bottom:14px;border:3px solid rgba(0,201,167,0.3);object-position:center top;">
+            <h3 style="font-size:17px;margin-bottom:4px;">Meera Krishnamurthy</h3>
+            <p style="font-size:12px;color:var(--teal);margin-bottom:10px;">Chief Digital Officer</p>
+            <p style="font-size:13px;color:var(--gray);">Fintech innovator with a decade at Paytm and Google Pay.</p>
+          </div>
+          <div class="card" style="text-align:center;">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&q=80" style="width:80px;height:80px;border-radius:50%;object-fit:cover;margin-bottom:14px;border:3px solid rgba(0,201,167,0.3);object-position:center top;">
+            <h3 style="font-size:17px;margin-bottom:4px;">Suresh Iyer</h3>
+            <p style="font-size:12px;color:var(--teal);margin-bottom:10px;">Chief Risk Officer</p>
+            <p style="font-size:13px;color:var(--gray);">Risk management expert. Chartered Accountant and IIM Ahmedabad alumnus.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════ ACCOUNTS PAGE ══════════════════════ -->
+<div id="page-accounts" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="badge">ACCOUNTS</div>
+      <h2 class="section-title">Choose Your <span class="teal">Account</span></h2>
+      <p class="section-sub">Designed for every Indian — from salaried employees to business owners.</p>
+      <div class="account-tabs">
+        <button class="account-tab active" onclick="switchAccount('savings',this)">💰 Savings Account</button>
+        <button class="account-tab" onclick="switchAccount('current',this)">🏢 Current Account</button>
+        <button class="account-tab" onclick="switchAccount('salary',this)">💼 Salary Account</button>
+      </div>
+
+      <!-- Savings -->
+      <div class="account-detail active" id="acc-savings">
+        <div>
+          <div class="badge">SAVINGS</div>
+          <h3 class="section-title" style="font-size:28px;">Suvidha <span class="teal">Smart Saver</span></h3>
+          <div class="info-box"><h4>Interest Rate: 6.5% – 7.0% p.a.</h4><p>One of the highest savings account rates in India. Interest credited monthly.</p></div>
+          <ul class="feature-list">
+            <li>Zero minimum balance for digital accounts</li>
+            <li>Unlimited free ATM withdrawals at any bank</li>
+            <li>Free NEFT/RTGS/IMPS transactions</li>
+            <li>Suvi UPI with ₹2 lakh daily transfer limit</li>
+            <li>AI-powered spending insights</li>
+            <li>Free Visa Platinum Debit Card</li>
+            <li>Automatic FD creation for idle funds</li>
+            <li>Accident insurance cover of ₹2 lakhs</li>
+          </ul>
+          <div class="info-box" style="margin-top:20px;background:rgba(245,166,35,0.08);border-color:rgba(245,166,35,0.2);">
+            <h4 style="color:var(--gold);">Eligibility</h4>
+            <p>Any Indian resident 18+ years. Minors with guardian. KYC documents required: Aadhaar + PAN.</p>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <h3 style="margin-bottom:20px;">Open Savings Account</h3>
+            <div class="mini-form">
+              <input type="text" placeholder="Full Name (as per Aadhaar)">
+              <input type="email" placeholder="Email Address">
+              <input type="tel" placeholder="Mobile Number">
+              <input type="text" placeholder="PAN Card Number">
+              <select><option>Select City</option><option>Mumbai</option><option>Delhi</option><option>Bengaluru</option><option>Chennai</option><option>Hyderabad</option><option>Pune</option><option>Kolkata</option><option>Ahmedabad</option></select>
+              <input type="text" placeholder="Referral Code (Optional)">
+              <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="showSuccess('Account application submitted! Our team will contact you within 24 hours.')">🚀 Apply Now — It's Free</button>
+            </div>
+            <p style="font-size:11px;color:var(--gray);text-align:center;margin-top:12px;">Takes less than 5 minutes • 100% Digital</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Current -->
+      <div class="account-detail" id="acc-current">
+        <div>
+          <div class="badge">CURRENT</div>
+          <h3 class="section-title" style="font-size:28px;">Suvidha <span class="teal">Business Current</span></h3>
+          <div class="info-box"><h4>Transaction Limit: ₹50 Crore/day</h4><p>Built for businesses — from MSMEs to large corporations.</p></div>
+          <ul class="feature-list">
+            <li>Unlimited free NEFT/RTGS transactions</li>
+            <li>Multi-user access with role-based permissions</li>
+            <li>Bulk payment & payroll management</li>
+            <li>GST-integrated invoicing</li>
+            <li>Business credit card with ₹10L limit</li>
+            <li>24×7 dedicated relationship manager</li>
+            <li>Overdraft facility up to ₹50 lakhs</li>
+            <li>Free SWIFT transfers for importers/exporters</li>
+          </ul>
+          <div class="info-box" style="background:rgba(245,166,35,0.08);border-color:rgba(245,166,35,0.2);">
+            <h4 style="color:var(--gold);">Eligibility</h4>
+            <p>Proprietors, partnership firms, LLPs, Pvt Ltd companies, Public Ltd companies, Trusts & NGOs. GST registration preferred.</p>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <h3 style="margin-bottom:20px;">Open Business Account</h3>
+            <div class="mini-form">
+              <input type="text" placeholder="Business / Company Name">
+              <input type="text" placeholder="Contact Person Name">
+              <input type="email" placeholder="Business Email">
+              <input type="tel" placeholder="Mobile Number">
+              <select><option>Business Type</option><option>Proprietorship</option><option>Partnership</option><option>Private Limited</option><option>LLP</option><option>Public Limited</option></select>
+              <input type="text" placeholder="GSTIN (Optional)">
+              <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="showSuccess('Business account application received! Our relationship manager will call you within 4 hours.')">🏢 Apply Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Salary -->
+      <div class="account-detail" id="acc-salary">
+        <div>
+          <div class="badge">SALARY</div>
+          <h3 class="section-title" style="font-size:28px;">Suvidha <span class="teal">SalaryEdge</span></h3>
+          <div class="info-box"><h4>Zero Balance | Premium Benefits</h4><p>India's most rewarding salary account — get paid and get more.</p></div>
+          <ul class="feature-list">
+            <li>Zero balance required, ever</li>
+            <li>5X reward points on all spends</li>
+            <li>Pre-approved instant personal loan up to ₹10L</li>
+            <li>Free airport lounge access (4 visits/year)</li>
+            <li>Complimentary Suvidha Platinum Credit Card</li>
+            <li>Salary advance up to ₹1 lakh</li>
+            <li>Free life insurance cover ₹10 lakhs</li>
+            <li>SuviScore financial health monitoring</li>
+          </ul>
+          <div class="info-box" style="background:rgba(245,166,35,0.08);border-color:rgba(245,166,35,0.2);">
+            <h4 style="color:var(--gold);">Eligibility</h4>
+            <p>Salaried employees with minimum ₹15,000/month salary. Corporate tie-up required for bulk onboarding (minimum 10 employees).</p>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <h3 style="margin-bottom:20px;">Register for Salary Account</h3>
+            <div class="mini-form">
+              <input type="text" placeholder="Your Full Name">
+              <input type="text" placeholder="Company / Employer Name">
+              <input type="email" placeholder="Official Email ID">
+              <input type="tel" placeholder="Mobile Number">
+              <input type="text" placeholder="Monthly Salary (approx.)">
+              <select><option>Employment Type</option><option>Private Company</option><option>Government</option><option>PSU</option><option>MNC</option></select>
+              <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="showSuccess('Salary account request submitted! HR team at your company will be contacted.')">💼 Apply Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════ LOANS PAGE ══════════════════════ -->
+<div id="page-loans" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="badge">LOANS</div>
+      <h2 class="section-title">Loans for Every <span class="teal">Dream</span></h2>
+      <p class="section-sub">Competitive rates, quick approval, minimal documentation.</p>
+      <div class="loan-tabs">
+        <button class="loan-tab active" onclick="switchLoan('home',this)">🏠 Home Loan</button>
+        <button class="loan-tab" onclick="switchLoan('personal',this)">👤 Personal Loan</button>
+        <button class="loan-tab" onclick="switchLoan('car',this)">🚗 Car Loan</button>
+        <button class="loan-tab" onclick="switchLoan('education',this)">📚 Education Loan</button>
+      </div>
+
+      <div class="loan-content active" id="loan-home">
+        <div>
+          <h3 style="font-size:22px;margin-bottom:16px;">Suvidha <span class="teal">Home Loan</span></h3>
+          <div class="info-box"><h4>Interest Rate from 8.50% p.a.</h4><p>Floating rate linked to RBI repo rate. Attractive rates for women borrowers.</p></div>
+          <ul class="feature-list">
+            <li>Loan amount: ₹10 lakhs to ₹5 Crores</li>
+            <li>Tenure: Up to 30 years</li>
+            <li>90% financing of property value</li>
+            <li>Top-up loan facility after 12 months</li>
+            <li>No prepayment penalty on floating rate</li>
+            <li>Balance transfer at lower rates</li>
+            <li>Under-construction & ready-to-move properties</li>
+            <li>Digital approval in 48 hours</li>
+          </ul>
+        </div>
+        <div class="emi-calc">
+          <h3>🧮 EMI Calculator</h3>
+          <div class="emi-slider">
+            <label>Loan Amount <span id="hl-amt-disp">₹50 Lakhs</span></label>
+            <input type="range" min="10" max="500" value="50" oninput="calcEMI('hl')" id="hl-amt">
+          </div>
+          <div class="emi-slider">
+            <label>Interest Rate <span id="hl-rate-disp">8.5%</span></label>
+            <input type="range" min="8" max="15" value="85" step="1" oninput="calcEMI('hl')" id="hl-rate">
+          </div>
+          <div class="emi-slider">
+            <label>Tenure <span id="hl-ten-disp">20 Years</span></label>
+            <input type="range" min="1" max="30" value="20" oninput="calcEMI('hl')" id="hl-ten">
+          </div>
+          <div class="emi-result">
+            <p>Monthly EMI</p>
+            <h2 id="hl-emi">₹43,391</h2>
+            <div class="emi-breakdown">
+              <div class="emi-bd-item"><p>Principal Amount</p><h4 id="hl-principal">₹50,00,000</h4></div>
+              <div class="emi-bd-item"><p>Total Interest</p><h4 id="hl-interest">₹54,13,840</h4></div>
+              <div class="emi-bd-item"><p>Total Payment</p><h4 id="hl-total">₹1,04,13,840</h4></div>
+              <div class="emi-bd-item"><p>Processing Fee</p><h4>₹5,000</h4></div>
+            </div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px;" onclick="showSuccess('Home loan application initiated! A loan officer will call you within 2 hours.')">Apply for Home Loan</button>
+        </div>
+      </div>
+
+      <div class="loan-content" id="loan-personal">
+        <div>
+          <h3 style="font-size:22px;margin-bottom:16px;">Suvidha <span class="teal">Personal Loan</span></h3>
+          <div class="info-box"><h4>Interest Rate from 10.75% p.a.</h4><p>Instant approval for salaried professionals. No collateral required.</p></div>
+          <ul class="feature-list">
+            <li>Loan amount: ₹50,000 to ₹40 Lakhs</li>
+            <li>Tenure: 12 to 60 months</li>
+            <li>Paperless, 100% digital process</li>
+            <li>Approval in 2 hours</li>
+            <li>No collateral or guarantor needed</li>
+            <li>Flexible repayment options</li>
+            <li>No end-use restriction</li>
+            <li>Pre-approved offers for existing customers</li>
+          </ul>
+        </div>
+        <div class="emi-calc">
+          <h3>🧮 EMI Calculator</h3>
+          <div class="emi-slider">
+            <label>Loan Amount <span id="pl-amt-disp">₹5 Lakhs</span></label>
+            <input type="range" min="1" max="40" value="5" oninput="calcEMI('pl')" id="pl-amt">
+          </div>
+          <div class="emi-slider">
+            <label>Interest Rate <span id="pl-rate-disp">10.75%</span></label>
+            <input type="range" min="10" max="24" value="107" step="1" oninput="calcEMI('pl')" id="pl-rate">
+          </div>
+          <div class="emi-slider">
+            <label>Tenure <span id="pl-ten-disp">36 Months</span></label>
+            <input type="range" min="12" max="60" value="36" oninput="calcEMI('pl')" id="pl-ten">
+          </div>
+          <div class="emi-result">
+            <p>Monthly EMI</p>
+            <h2 id="pl-emi">₹16,252</h2>
+            <div class="emi-breakdown">
+              <div class="emi-bd-item"><p>Principal</p><h4 id="pl-principal">₹5,00,000</h4></div>
+              <div class="emi-bd-item"><p>Total Interest</p><h4 id="pl-interest">₹85,072</h4></div>
+            </div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px;" onclick="showSuccess('Personal loan application submitted! Approval in 2 hours.')">Apply for Personal Loan</button>
+        </div>
+      </div>
+
+      <div class="loan-content" id="loan-car">
+        <div>
+          <h3 style="font-size:22px;margin-bottom:16px;">Suvidha <span class="teal">Car Loan</span></h3>
+          <div class="info-box"><h4>Interest Rate from 8.70% p.a.</h4><p>Finance your dream car with 100% on-road price financing.</p></div>
+          <ul class="feature-list">
+            <li>Loan amount up to ₹2 Crores</li>
+            <li>100% on-road price financing available</li>
+            <li>Tenure up to 84 months</li>
+            <li>New & pre-owned vehicles</li>
+            <li>No down payment for top customers</li>
+            <li>Dealership tie-ups with 2000+ showrooms</li>
+            <li>Approval in 30 minutes</li>
+            <li>Doorstep documentation pickup</li>
+          </ul>
+        </div>
+        <div class="emi-calc">
+          <h3>🧮 EMI Calculator</h3>
+          <div class="emi-slider">
+            <label>Loan Amount <span id="cl-amt-disp">₹8 Lakhs</span></label>
+            <input type="range" min="1" max="200" value="8" oninput="calcEMI('cl')" id="cl-amt">
+          </div>
+          <div class="emi-slider">
+            <label>Interest Rate <span id="cl-rate-disp">8.7%</span></label>
+            <input type="range" min="8" max="18" value="87" step="1" oninput="calcEMI('cl')" id="cl-rate">
+          </div>
+          <div class="emi-slider">
+            <label>Tenure <span id="cl-ten-disp">60 Months</span></label>
+            <input type="range" min="12" max="84" value="60" oninput="calcEMI('cl')" id="cl-ten">
+          </div>
+          <div class="emi-result">
+            <p>Monthly EMI</p>
+            <h2 id="cl-emi">₹16,474</h2>
+            <div class="emi-breakdown">
+              <div class="emi-bd-item"><p>Principal</p><h4 id="cl-principal">₹8,00,000</h4></div>
+              <div class="emi-bd-item"><p>Total Interest</p><h4 id="cl-interest">₹1,88,440</h4></div>
+            </div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px;" onclick="showSuccess('Car loan application submitted! Visit nearest dealership partner to proceed.')">Apply for Car Loan</button>
+        </div>
+      </div>
+
+      <div class="loan-content" id="loan-education">
+        <div>
+          <h3 style="font-size:22px;margin-bottom:16px;">Suvidha <span class="teal">Education Loan</span></h3>
+          <div class="info-box"><h4>Interest Rate from 9.0% p.a.</h4><p>For Indian & international education. Moratorium during study period.</p></div>
+          <ul class="feature-list">
+            <li>Loan amount: ₹1 lakh to ₹1.5 Crore</li>
+            <li>Covers tuition, hostel, books, laptops</li>
+            <li>Covers IITs, IIMs, and top universities abroad</li>
+            <li>Moratorium: course duration + 1 year</li>
+            <li>Tax benefit under Section 80E</li>
+            <li>No processing fee for girl students</li>
+            <li>Multiple repayment options</li>
+            <li>No collateral up to ₹7.5 lakhs</li>
+          </ul>
+        </div>
+        <div class="emi-calc">
+          <h3>🧮 EMI Calculator</h3>
+          <div class="emi-slider">
+            <label>Loan Amount <span id="el-amt-disp">₹10 Lakhs</span></label>
+            <input type="range" min="1" max="150" value="10" oninput="calcEMI('el')" id="el-amt">
+          </div>
+          <div class="emi-slider">
+            <label>Interest Rate <span id="el-rate-disp">9.0%</span></label>
+            <input type="range" min="8" max="15" value="90" step="1" oninput="calcEMI('el')" id="el-rate">
+          </div>
+          <div class="emi-slider">
+            <label>Repayment Tenure <span id="el-ten-disp">84 Months</span></label>
+            <input type="range" min="12" max="120" value="84" oninput="calcEMI('el')" id="el-ten">
+          </div>
+          <div class="emi-result">
+            <p>Monthly EMI</p>
+            <h2 id="el-emi">₹15,689</h2>
+            <div class="emi-breakdown">
+              <div class="emi-bd-item"><p>Principal</p><h4 id="el-principal">₹10,00,000</h4></div>
+              <div class="emi-bd-item"><p>Total Interest</p><h4 id="el-interest">₹3,17,876</h4></div>
+            </div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px;" onclick="showSuccess('Education loan application submitted! Our education loan expert will call you within 24 hours.')">Apply for Education Loan</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════ CARDS PAGE ══════════════════════ -->
+<div id="page-cards" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="badge">CARDS</div>
+      <h2 class="section-title">Cards That <span class="teal">Reward</span> You</h2>
+      <p class="section-sub">From basic debit to ultra-premium credit — cards for every lifestyle.</p>
+
+      <h3 style="margin-bottom:24px;color:var(--gray);font-size:16px;text-transform:uppercase;letter-spacing:1px;">💳 Debit Cards</h3>
+      <div class="cards-grid" style="margin-bottom:56px;">
+        <div>
+          <div class="bank-card bank-card-1">
+            <div><div class="bc-chip"></div><div class="card-type-badge">VISA</div></div>
+            <div>
+              <div class="bc-num">4512 •••• •••• 8432</div>
+              <div style="display:flex;justify-content:space-between;margin-top:8px;align-items:flex-end;">
+                <div><div class="bc-name">Suvidha Classic</div><div class="bc-expiry">Valid Thru 09/28</div></div>
+                <div style="font-size:28px;opacity:0.7">💳</div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:16px;">
+            <h3 style="margin-bottom:10px;">Suvidha Classic Debit</h3>
+            <p style="font-size:13px;color:var(--gray);margin-bottom:12px;">Perfect for everyday banking. Free for all savings account holders.</p>
+            <div class="benefit-tag">₹2L daily limit</div><div class="benefit-tag">Free ATM</div><div class="benefit-tag">1% cashback on UPI</div><div class="benefit-tag">Online shopping</div>
+            <div style="margin-top:16px;"><button class="btn btn-outline btn-sm" onclick="showSuccess('Debit card request submitted! Card will arrive within 5 working days.')">Request Card</button></div>
+          </div>
+        </div>
+        <div>
+          <div class="bank-card bank-card-3">
+            <div><div class="bc-chip"></div><div class="card-type-badge">RUPAY</div></div>
+            <div>
+              <div class="bc-num">6074 •••• •••• 9201</div>
+              <div style="display:flex;justify-content:space-between;margin-top:8px;align-items:flex-end;">
+                <div><div class="bc-name">Suvidha Platinum</div><div class="bc-expiry">Valid Thru 12/29</div></div>
+                <div style="font-size:28px;opacity:0.7">🌟</div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:16px;">
+            <h3 style="margin-bottom:10px;">Suvidha Platinum Debit</h3>
+            <p style="font-size:13px;color:var(--gray);margin-bottom:12px;">Premium RuPay card with exclusive benefits for select customers.</p>
+            <div class="benefit-tag">₹5L daily limit</div><div class="benefit-tag">Lounge access</div><div class="benefit-tag">2% cashback</div><div class="benefit-tag">Insurance cover</div>
+            <div style="margin-top:16px;"><button class="btn btn-outline btn-sm" onclick="showSuccess('Platinum debit card request submitted!')">Request Card</button></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom:24px;color:var(--gray);font-size:16px;text-transform:uppercase;letter-spacing:1px;">💎 Credit Cards</h3>
+      <div class="cards-grid">
+        <div>
+          <div class="bank-card bank-card-2" style="min-height:200px;">
+            <div><div class="bc-chip"></div><div class="card-type-badge" style="color:rgba(245,166,35,0.5);">VISA</div></div>
+            <div>
+              <div class="bc-num">4389 •••• •••• 5710</div>
+              <div style="display:flex;justify-content:space-between;margin-top:8px;align-items:flex-end;">
+                <div><div class="bc-name">SuviRewards Gold</div><div class="bc-expiry">Valid Thru 06/27</div></div>
+                <div style="font-size:32px;">⚡</div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:16px;">
+            <h3 style="margin-bottom:4px;">SuviRewards Gold</h3>
+            <p style="font-size:12px;color:var(--teal);margin-bottom:10px;">Annual Fee: ₹999 (waived on ₹1.5L annual spend)</p>
+            <p style="font-size:13px;color:var(--gray);margin-bottom:12px;">Earn 5X points on dining, travel, and shopping. Redeem for flights, hotels & more.</p>
+            <div class="benefit-tag">5X rewards</div><div class="benefit-tag">2 lounge visits/year</div><div class="benefit-tag">Movie offers</div><div class="benefit-tag">Fuel surcharge waiver</div>
+            <div style="margin-top:16px;"><button class="btn btn-gold btn-sm" onclick="showSuccess('Credit card application initiated! Approval in 24 hours.')">Apply Now</button></div>
+          </div>
+        </div>
+        <div>
+          <div class="bank-card" style="background:linear-gradient(135deg,#1a0a00,#3d1a00);border:1px solid rgba(245,166,35,0.5);min-height:200px;">
+            <div><div class="bc-chip" style="background:linear-gradient(135deg,#888,#ccc)"></div><div class="card-type-badge" style="color:rgba(200,200,200,0.5)">VISA INFINITE</div></div>
+            <div>
+              <div class="bc-num">4521 •••• •••• 0007</div>
+              <div style="display:flex;justify-content:space-between;margin-top:8px;align-items:flex-end;">
+                <div><div class="bc-name">SuviElite Black</div><div class="bc-expiry">Valid Thru 11/30</div></div>
+                <div style="font-size:32px;">🖤</div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:16px;">
+            <h3 style="margin-bottom:4px;">SuviElite Black <span class="gold">✦</span></h3>
+            <p style="font-size:12px;color:var(--gold);margin-bottom:10px;">Annual Fee: ₹9,999 (invite-only)</p>
+            <p style="font-size:13px;color:var(--gray);margin-bottom:12px;">India's most exclusive banking card. Unlimited lounge access, concierge, golf.</p>
+            <div class="benefit-tag" style="background:rgba(245,166,35,0.1);border-color:rgba(245,166,35,0.3);color:var(--gold);">Unlimited lounge</div><div class="benefit-tag" style="background:rgba(245,166,35,0.1);border-color:rgba(245,166,35,0.3);color:var(--gold);">Personal concierge</div><div class="benefit-tag" style="background:rgba(245,166,35,0.1);border-color:rgba(245,166,35,0.3);color:var(--gold);">Golf privileges</div>
+            <div style="margin-top:16px;"><button class="btn btn-gold btn-sm" onclick="showSuccess('SuviElite Black card interest registered. Our premium team will contact you shortly.')">Register Interest</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════ FOREX PAGE ══════════════════════ -->
+<div id="page-forex" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="badge">FOREX SERVICES</div>
+      <h2 class="section-title">Go Global with <span class="teal">Suvidha Forex</span></h2>
+      <p class="section-sub">Competitive exchange rates, instant transfers, and travel-ready forex solutions.</p>
+      <div class="grid-4" style="margin-bottom:56px;">
+        <div class="feat-card" onclick="showSuccess('International Money Transfer — opening form...')">
+          <div class="feat-card-icon">✈️</div>
+          <h3>International Transfer</h3>
+          <p>Send money to 80+ countries instantly via SWIFT</p>
+        </div>
+        <div class="feat-card" onclick="showSuccess('Travel Forex Card — Apply online')">
+          <div class="feat-card-icon">💱</div>
+          <h3>Travel Forex Card</h3>
+          <p>Multi-currency prepaid card for 15+ currencies</p>
+        </div>
+        <div class="feat-card" onclick="showSuccess('Currency Exchange — visit branch or order online')">
+          <div class="feat-card-icon">💵</div>
+          <h3>Currency Exchange</h3>
+          <p>Buy/sell foreign currency at best rates</p>
+        </div>
+        <div class="feat-card" onclick="showSuccess('Remittance — receive foreign money directly to your account')">
+          <div class="feat-card-icon">📲</div>
+          <h3>Remittance Services</h3>
+          <p>Receive NRI remittances instantly</p>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom:4px;">Live Exchange Rates</h3>
+      <p style="font-size:13px;color:var(--gray);margin-bottom:20px;">Updated as of today, 12:00 PM IST. Rates are indicative.</p>
+      <div style="overflow-x:auto;">
+        <table class="rate-table">
+          <thead><tr><th>Currency</th><th>Country</th><th>Buy (₹)</th><th>Sell (₹)</th><th>Change</th></tr></thead>
+          <tbody>
+            <tr><td><strong>USD 🇺🇸</strong></td><td>United States</td><td>82.90</td><td>83.42</td><td class="rate-dn">▼ 0.12</td></tr>
+            <tr><td><strong>EUR 🇪🇺</strong></td><td>European Union</td><td>89.50</td><td>90.15</td><td class="rate-up">▲ 0.08</td></tr>
+            <tr><td><strong>GBP 🇬🇧</strong></td><td>United Kingdom</td><td>104.80</td><td>105.80</td><td class="rate-up">▲ 0.22</td></tr>
+            <tr><td><strong>AED 🇦🇪</strong></td><td>UAE</td><td>22.40</td><td>22.75</td><td class="rate-up">▲ 0.05</td></tr>
+            <tr><td><strong>SGD 🇸🇬</strong></td><td>Singapore</td><td>61.20</td><td>61.90</td><td class="rate-dn">▼ 0.10</td></tr>
+            <tr><td><strong>AUD 🇦🇺</strong></td><td>Australia</td><td>54.10</td><td>54.75</td><td class="rate-up">▲ 0.18</td></tr>
+            <tr><td><strong>CAD 🇨🇦</strong></td><td>Canada</td><td>61.30</td><td>61.95</td><td class="rate-dn">▼ 0.07</td></tr>
+            <tr><td><strong>JPY 🇯🇵</strong></td><td>Japan</td><td>0.545</td><td>0.558</td><td class="rate-up">▲ 0.002</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="info-box" style="margin-top:24px;">
+        <h4>💡 Suvidha Forex Advantage</h4>
+        <p>Zero markup on major currencies for Platinum & Elite account holders. Book rates online, pick up from branch or get home delivery.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════ DIGITAL BANKING PAGE ══════════════════════ -->
+<div id="page-digital" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="badge">DIGITAL BANKING</div>
+      <h2 class="section-title">Bank Anywhere, <span class="teal">Anytime</span></h2>
+      <p class="section-sub">Complete banking solutions at your fingertips.</p>
+      <div style="border-radius:20px;overflow:hidden;margin-bottom:48px;position:relative;height:280px;">
+        <img src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?w=1200&q=80" alt="Indian woman using mobile banking app" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;">
+        <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,22,40,0.85) 0%,rgba(10,22,40,0.3) 60%,transparent 100%);display:flex;align-items:center;padding:40px;">
+          <div>
+            <div class="tag" style="margin-bottom:10px;">INDIA'S MOST REWARDING APP</div>
+            <h3 style="font-size:28px;font-family:'Playfair Display',serif;margin-bottom:10px;">Banking in Your <span class="teal">Hands</span></h3>
+            <p style="font-size:14px;color:rgba(255,255,255,0.7);max-width:380px;">10M+ Indians trust Suvidha Bank's mobile app for everyday payments, savings, and investments.</p>
+          </div>
+        </div>
+      </div>
+        <div class="digital-feat">
+          <div class="digital-icon">📱</div>
+          <h3>UPI Payments</h3>
+          <p>Suvi UPI — India's most rewarding UPI. 1% cashback on every transaction, up to ₹1,000/month.</p>
+        </div>
+        <div class="digital-feat">
+          <div class="digital-icon">💻</div>
+          <h3>Net Banking</h3>
+          <p>Full-featured internet banking with fund transfers, FD management, and investment tracking.</p>
+        </div>
+        <div class="digital-feat">
+          <div class="digital-icon">📲</div>
+          <h3>Suvidha Mobile App</h3>
+          <p>Award-winning mobile app rated 4.8★ on App Store. Available on Android and iOS.</p>
+        </div>
+        <div class="digital-feat">
+          <div class="digital-icon">💡</div>
+          <h3>Bill Payments</h3>
+          <p>Pay electricity, gas, water, broadband, DTH, mobile, LIC, and 1000+ billers.</p>
+        </div>
+        <div class="digital-feat">
+          <div class="digital-icon">📈</div>
+          <h3>Investment Services</h3>
+          <p>Buy mutual funds, SIPs, FDs, NPS, and insurance — all from your banking app.</p>
+        </div>
+        <div class="digital-feat">
+          <div class="digital-icon">🔐</div>
+          <h3>Suvi Vault</h3>
+          <p>Store important documents digitally — PAN, Aadhaar, insurance policies, property papers.</p>
+        </div>
+        <div class="digital-feat">
+          <div class="digital-icon">🤖</div>
+          <h3>Suvi AI Assistant</h3>
+          <p>Ask Suvi anything — check balance, transfer money, find branches — via voice or text.</p>
+        </div>
+        <div class="digital-feat">
+          <div class="digital-icon">📊</div>
+          <h3>Spend Analytics</h3>
+          <p>Auto-categorized spending reports, budget alerts, and monthly financial summaries.</p>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:56px;">
+        <h3 style="margin-bottom:16px;font-size:22px;">Download the Suvidha Bank App</h3>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="showSuccess('Redirecting to App Store...')">🍎 App Store</button>
+          <button class="btn btn-outline" onclick="showSuccess('Redirecting to Google Play...')">🤖 Google Play</button>
+        </div>
+        <p style="font-size:13px;color:var(--gray);margin-top:16px;">Rated 4.8★ | 10M+ Downloads | Best Banking App 2024 — IAMAI</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════ NEO BANKING PAGE ══════════════════════ -->
+<div id="page-neo" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="badge">SUVI NEO BANKING</div>
+      <!-- Neo hero image banner -->
+      <div style="border-radius:20px;overflow:hidden;margin-bottom:36px;position:relative;height:320px;">
+        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=1200&q=80" alt="Indian professionals using digital banking platform" style="width:100%;height:100%;object-fit:cover;object-position:center 25%;">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,22,40,0.9) 0%,rgba(10,22,40,0.4) 60%,rgba(0,201,167,0.1) 100%);display:flex;align-items:center;padding:48px;">
+          <div>
+            <div class="badge" style="margin-bottom:12px;">🤖 AI-POWERED</div>
+            <h2 class="section-title" style="margin-bottom:12px;">The Future of <span class="teal">Indian Banking</span></h2>
+            <p style="color:rgba(255,255,255,0.7);font-size:15px;max-width:480px;">Suvi Neo combines cutting-edge AI with the trust of a regulated Indian bank — giving every Indian access to world-class financial tools.</p>
+            <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" onclick="navigate('accounts')">Open Neo Account</button>
+              <button class="btn btn-outline btn-sm" onclick="openNetBank()">Try Dashboard</button>
+            </div>
+          </div>
+        </div>
+      </div>
+        <div style="position:relative;z-index:1;">
+          <div class="tag" style="margin-bottom:12px;">THE FUTURE OF BANKING</div>
+          <h2 class="section-title">Banking That <span class="teal">Thinks</span> For You</h2>
+          <p style="color:rgba(255,255,255,0.65);font-size:16px;max-width:600px;">Suvi Neo is our flagship digital banking experience — combining artificial intelligence, behavioural finance, and beautiful design to help every Indian manage money smarter.</p>
+          <div style="margin-top:28px;">
+            <button class="btn btn-primary" onclick="navigate('accounts')">Open Neo Account</button>
+            <button class="btn btn-outline" style="margin-left:12px;" onclick="openNetBank()">Explore Dashboard</button>
+          </div>
+        </div>
+      </div>
+      <div class="neo-features">
+        <div class="neo-feat">
+          <div class="neo-feat-icon">⚡</div>
+          <div>
+            <h4>Instant Digital Account Opening</h4>
+            <p>Complete KYC in 5 minutes using Aadhaar OTP + video verification. Account active within 2 hours.</p>
+          </div>
+        </div>
+        <div class="neo-feat">
+          <div class="neo-feat-icon">🧠</div>
+          <div>
+            <h4>AI-Driven Financial Insights</h4>
+            <p>Suvi AI analyses your spending patterns and provides personalised savings tips and investment recommendations.</p>
+          </div>
+        </div>
+        <div class="neo-feat">
+          <div class="neo-feat-icon">📊</div>
+          <div>
+            <h4>Smart Spending Categorisation</h4>
+            <p>Every transaction auto-tagged — Food, Travel, Shopping, Bills, Health. See exactly where your money goes.</p>
+          </div>
+        </div>
+        <div class="neo-feat">
+          <div class="neo-feat-icon">🔔</div>
+          <div>
+            <h4>Real-Time Alerts & Notifications</h4>
+            <p>Instant alerts for every debit, credit, and unusual activity. Smart budget warnings before you overspend.</p>
+          </div>
+        </div>
+        <div class="neo-feat">
+          <div class="neo-feat-icon">💰</div>
+          <div>
+            <h4>Smart Savings Pods</h4>
+            <p>Create goal-based savings pots — vacation fund, emergency fund, wedding fund — with auto-sweep from salary.</p>
+          </div>
+        </div>
+        <div class="neo-feat">
+          <div class="neo-feat-icon">📱</div>
+          <div>
+            <h4>Super App Experience</h4>
+            <p>Pay bills, book FDs, buy insurance, apply for loans — everything in one beautifully designed mobile app.</p>
+          </div>
+        </div>
+        <div class="neo-feat">
+          <div class="neo-feat-icon">🤝</div>
+          <div>
+            <h4>Family Banking</h4>
+            <p>Manage accounts of spouse, children, and parents from one login with full privacy controls.</p>
+          </div>
+        </div>
+        <div class="neo-feat">
+          <div class="neo-feat-icon">🌱</div>
+          <div>
+            <h4>Green Banking</h4>
+            <p>Opt for paperless banking. Track your carbon footprint offset through partner programmes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════ SMART TOOLS PAGE ══════════════════════ -->
+<div id="page-tools" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="badge">SMART TOOLS</div>
+      <h2 class="section-title">Suvidha <span class="gold">Fintech Tools</span></h2>
+      <p class="section-sub">Proprietary financial tools to help you understand, plan, and grow your money.</p>
+      <div class="tools-tabs">
+        <button class="tool-tab active" onclick="switchTool('score',this)">📊 SuviScore</button>
+        <button class="tool-tab" onclick="switchTool('tracker',this)">📈 Monthly Tracker</button>
+        <button class="tool-tab" onclick="switchTool('gharsakhi',this)">👩‍👨‍👧 GharSakhi</button>
+      </div>
+
+      <!-- SuviScore -->
+      <div class="tool-content active" id="tool-score">
+        <div class="grid-2">
+          <div>
+            <h3 style="font-size:22px;margin-bottom:12px;">Your <span class="teal">SuviScore</span></h3>
+            <p style="color:var(--gray);font-size:14px;margin-bottom:24px;">SuviScore is your personal financial health score — a number from 0 to 100 that tells you how financially fit you are. Based on savings rate, spending habits, debt-to-income ratio, and investment consistency.</p>
+            <div class="gauge-container">
+              <div class="gauge-wrap">
+                <canvas id="gaugeChart" width="220" height="220"></canvas>
+                <div class="gauge-score"><h2 id="score-num">74</h2><p>Your Score</p></div>
+              </div>
+              <div style="background:rgba(0,201,167,0.1);border:1px solid rgba(0,201,167,0.2);border-radius:10px;padding:12px 20px;display:inline-block;">
+                <strong style="color:var(--teal)">Good Financial Health 👍</strong>
+                <p style="font-size:12px;color:var(--gray);margin-top:4px;">You're saving well. Focus on reducing debt to reach 85+.</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h4 style="margin-bottom:16px;">Score Breakdown</h4>
+            <div class="score-factors">
+              <div class="score-factor">
+                <label>Savings Rate</label>
+                <div class="score-bar"><div class="score-bar-fill" style="width:82%"></div></div>
+                <strong>82/100</strong>
+              </div>
+              <div class="score-factor">
+                <label>Spending Control</label>
+                <div class="score-bar"><div class="score-bar-fill" style="width:70%"></div></div>
+                <strong>70/100</strong>
+              </div>
+              <div class="score-factor">
+                <label>Debt Ratio</label>
+                <div class="score-bar"><div class="score-bar-fill" style="width:60%"></div></div>
+                <strong>60/100</strong>
+              </div>
+              <div class="score-factor">
+                <label>Investment Score</label>
+                <div class="score-bar"><div class="score-bar-fill" style="width:88%"></div></div>
+                <strong>88/100</strong>
+              </div>
+              <div class="score-factor">
+                <label>Emergency Fund</label>
+                <div class="score-bar"><div class="score-bar-fill" style="width:75%"></div></div>
+                <strong>75/100</strong>
+              </div>
+              <div class="score-factor">
+                <label>Bill Discipline</label>
+                <div class="score-bar"><div class="score-bar-fill" style="width:90%"></div></div>
+                <strong>90/100</strong>
+              </div>
+            </div>
+            <div style="margin-top:24px;">
+              <h4 style="margin-bottom:12px;">💡 Suvi AI Tips</h4>
+              <div style="background:rgba(255,255,255,0.04);border-radius:10px;padding:14px;margin-bottom:10px;border:1px solid rgba(255,255,255,0.07);font-size:13px;color:rgba(255,255,255,0.75);">
+                🎯 Increase your SIP by ₹2,000/month to reach a score of 82.
+              </div>
+              <div style="background:rgba(255,255,255,0.04);border-radius:10px;padding:14px;margin-bottom:10px;border:1px solid rgba(255,255,255,0.07);font-size:13px;color:rgba(255,255,255,0.75);">
+                💡 Pay off your remaining personal loan to reduce debt ratio.
+              </div>
+              <div style="background:rgba(255,255,255,0.04);border-radius:10px;padding:14px;border:1px solid rgba(255,255,255,0.07);font-size:13px;color:rgba(255,255,255,0.75);">
+                🏦 Build 6-month emergency fund — you currently have 4 months.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monthly Tracker -->
+      <div class="tool-content" id="tool-tracker">
+        <h3 style="font-size:22px;margin-bottom:12px;">Suvi <span class="teal">Monthly Expense Tracker</span></h3>
+        <p style="color:var(--gray);font-size:14px;margin-bottom:28px;">Enter your monthly expenses and see where your money goes.</p>
+        <div class="tracker-grid">
+          <div class="tracker-inputs">
+            <h4 style="margin-bottom:16px;">Enter Monthly Expenses (₹)</h4>
+            <div class="tracker-input-row"><label>🍛 Food</label><input type="number" id="t-food" value="8000" oninput="updateTracker()"></div>
+            <div class="tracker-input-row"><label>🏠 Rent</label><input type="number" id="t-rent" value="22000" oninput="updateTracker()"></div>
+            <div class="tracker-input-row"><label>🛍 Shopping</label><input type="number" id="t-shop" value="6000" oninput="updateTracker()"></div>
+            <div class="tracker-input-row"><label>✈️ Travel</label><input type="number" id="t-travel" value="4000" oninput="updateTracker()"></div>
+            <div class="tracker-input-row"><label>⚡ Bills</label><input type="number" id="t-bills" value="5000" oninput="updateTracker()"></div>
+            <div class="tracker-input-row"><label>🏥 Health</label><input type="number" id="t-health" value="2000" oninput="updateTracker()"></div>
+            <div class="tracker-input-row"><label>📚 Others</label><input type="number" id="t-other" value="3000" oninput="updateTracker()"></div>
+            <div class="tracker-total">
+              <p style="font-size:12px;color:var(--gray);">Total Monthly Expenses</p>
+              <h3 id="tracker-total-disp">₹50,000</h3>
+            </div>
+          </div>
+          <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:16px;padding:24px;">
+            <h4 style="margin-bottom:16px;">Expense Breakdown</h4>
+            <canvas id="trackerChart" height="280"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- GharSakhi -->
+      <div class="tool-content" id="tool-gharsakhi">
+        <div style="border-radius:16px;overflow:hidden;margin-bottom:36px;position:relative;height:240px;">
+          <img src="https://images.unsplash.com/photo-1551836022-4c4c79ecde51?w=1200&q=80" alt="Indian woman managing household budget and finances" style="width:100%;height:100%;object-fit:cover;object-position:center 25%;">
+          <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,22,40,0.88) 0%,rgba(10,22,40,0.3) 65%,transparent 100%);display:flex;align-items:center;padding:40px;">
+            <div style="display:flex;gap:16px;align-items:flex-start;">
+              <div style="font-size:48px;">👩‍👨‍👧</div>
+              <div>
+                <h3 style="font-size:26px;margin-bottom:8px;font-family:'Playfair Display',serif;">Suvi <span class="gold">GharSakhi</span></h3>
+                <p style="color:rgba(255,255,255,0.75);font-size:14px;max-width:560px;">A financial management tool designed for women managing household finances. Empowering every homemaker with the tools to budget, save, and plan for the family's future.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ghars-grid">
+          <div class="ghars-card">
+            <h3>💰 Savings Envelopes</h3>
+            <div class="envelope">
+              <div><h4>Groceries</h4><div class="env-bar"><div class="env-bar-fill" style="width:72%"></div></div><p style="font-size:11px;color:var(--gray)">₹7,200 / ₹10,000</p></div>
+              <div class="env-amt">72%</div>
+            </div>
+            <div class="envelope">
+              <div><h4>Children's Education</h4><div class="env-bar"><div class="env-bar-fill" style="width:55%"></div></div><p style="font-size:11px;color:var(--gray)">₹2,750 / ₹5,000</p></div>
+              <div class="env-amt">55%</div>
+            </div>
+            <div class="envelope">
+              <div><h4>Festival Fund</h4><div class="env-bar"><div class="env-bar-fill" style="width:88%"></div></div><p style="font-size:11px;color:var(--gray)">₹8,800 / ₹10,000</p></div>
+              <div class="env-amt">88%</div>
+            </div>
+            <div class="envelope">
+              <div><h4>Vacation Savings</h4><div class="env-bar"><div class="env-bar-fill" style="width:30%"></div></div><p style="font-size:11px;color:var(--gray)">₹6,000 / ₹20,000</p></div>
+              <div class="env-amt">30%</div>
+            </div>
+          </div>
+          <div class="ghars-card">
+            <h3>📊 Family Budget Planner</h3>
+            <div style="margin-bottom:14px;">
+              <label style="font-size:13px;color:var(--gray);">Monthly Household Income (₹)</label>
+              <input type="number" value="75000" style="width:100%;padding:10px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:var(--white);font-family:'DM Sans',sans-serif;margin-top:6px;outline:none;" id="gh-income" oninput="calcGhar()">
+            </div>
+            <div id="gh-breakdown">
+              <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:14px;"><span>🏠 Needs (50%)</span><span class="teal" id="gh-needs">₹37,500</span></div>
+              <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:14px;"><span>🛍 Wants (30%)</span><span style="color:var(--gold)" id="gh-wants">₹22,500</span></div>
+              <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:14px;"><span>💰 Savings (20%)</span><span style="color:#4ADE80" id="gh-savings">₹15,000</span></div>
+            </div>
+            <div class="info-box" style="margin-top:16px;">
+              <h4>💡 GharSakhi Tip</h4>
+              <p>At your income level, investing ₹5,000/month in a SIP for 10 years could grow to ₹11.6 lakhs. Start today!</p>
+            </div>
+          </div>
+          <div class="ghars-card">
+            <h3>📅 Upcoming Payments</h3>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:13px;"><span>🏠 House Rent</span><span style="color:var(--danger)">₹22,000 · 1st</span></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:13px;"><span>📚 School Fees</span><span style="color:var(--danger)">₹4,500 · 5th</span></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:13px;"><span>⚡ Electricity</span><span style="color:var(--gold)">₹2,200 · 10th</span></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:13px;"><span>💊 Medical</span><span style="color:var(--gold)">₹800 · 15th</span></div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;font-size:13px;"><span>📱 Mobile Bills</span><span style="color:var(--teal)">₹1,199 · 20th</span></div>
+          </div>
+          <div class="ghars-card">
+            <h3>🎯 Savings Goals</h3>
+            <div style="margin-bottom:14px;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:13px;"><span>Daughter's Wedding</span><span class="gold">₹8.2L / ₹15L</span></div>
+              <div style="height:8px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;"><div style="height:100%;width:55%;background:linear-gradient(90deg,var(--gold),#e8921a);border-radius:4px;"></div></div>
+            </div>
+            <div style="margin-bottom:14px;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:13px;"><span>Emergency Fund</span><span class="teal">₹1.8L / ₹3L</span></div>
+              <div style="height:8px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;"><div style="height:100%;width:60%;background:linear-gradient(90deg,var(--teal),var(--teal2));border-radius:4px;"></div></div>
+            </div>
+            <div style="margin-bottom:14px;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:13px;"><span>Family Vacation 2025</span><span style="color:#4ADE80">₹42K / ₹80K</span></div>
+              <div style="height:8px;background:rgba(255,255,255,0.1);border-radius:4px;overflow:hidden;"><div style="height:100%;width:52%;background:linear-gradient(90deg,#4ADE80,#22c55e);border-radius:4px;"></div></div>
+            </div>
+            <button class="btn btn-gold btn-sm" style="width:100%;justify-content:center;margin-top:8px;" onclick="showSuccess('New savings goal created!')">+ Add New Goal</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════ SUPPORT PAGE ══════════════════════ -->
+<div id="page-support" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="badge">CUSTOMER SUPPORT</div>
+      <h2 class="section-title">We're Always <span class="teal">Here for You</span></h2>
+      <p class="section-sub">24×7 support across all channels — because your banking never sleeps.</p>
+      <!-- Support image banner -->
+      <div style="border-radius:16px;overflow:hidden;margin-bottom:48px;position:relative;height:200px;">
+        <img src="https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?w=1200&q=80" alt="Indian bank customer support professionals" style="width:100%;height:100%;object-fit:cover;object-position:center 35%;">
+        <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,22,40,0.85) 0%,rgba(10,22,40,0.2) 70%);display:flex;align-items:center;padding:36px;">
+          <div>
+            <h3 style="font-size:22px;font-family:'Playfair Display',serif;margin-bottom:6px;">India's <span class="teal">Most Trusted</span> Bank Support</h3>
+            <p style="font-size:13px;color:rgba(255,255,255,0.65);">Average wait time: under 2 minutes. Rated #1 for customer satisfaction by BFSI Awards 2024.</p>
+          </div>
+        </div>
+      </div>
+      <div class="support-channels">
+        <div class="support-channel">
+          <div class="support-channel-icon">📞</div>
+          <h3>Phone Banking</h3>
+          <p>1800-XXX-XXXX (Toll Free)</p>
+          <p style="margin-top:6px;font-size:11px;color:var(--teal)">24×7 Available</p>
+        </div>
+        <div class="support-channel">
+          <div class="support-channel-icon">💬</div>
+          <h3>Live Chat</h3>
+          <p>Chat with Suvi AI or a human agent</p>
+          <button class="btn btn-primary btn-sm" style="margin-top:12px;" onclick="toggleChat()">Start Chat</button>
+        </div>
+        <div class="support-channel">
+          <div class="support-channel-icon">📧</div>
+          <h3>Email Support</h3>
+          <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d0a3a5a0a0bfa2a490a3a5a6b9b4b8b1b2b1bebbfeb9be">[email&#160;protected]</a></p>
+          <p style="margin-top:6px;font-size:11px;color:var(--teal)">Reply within 4 hours</p>
+        </div>
+        <div class="support-channel">
+          <div class="support-channel-icon">🏢</div>
+          <h3>Branch Visit</h3>
+          <p>850+ branches across India</p>
+          <button class="btn btn-outline btn-sm" style="margin-top:12px;" onclick="showSuccess('Branch locator: 23 branches found near Mumbai 400001')">Find Branch</button>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom:24px;font-size:20px;">Frequently Asked Questions</h3>
+      <div style="max-width:720px;">
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-q">How do I open a Suvidha Bank account online? <span>+</span></div>
+          <div class="faq-a">You can open an account in 5 minutes! Click "Open Account" → Fill basic details → Complete video KYC using Aadhaar OTP → Your account will be activated within 2 hours with your account number and virtual debit card.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-q">What is the minimum balance in Suvidha Savings Account? <span>+</span></div>
+          <div class="faq-a">For our digital savings account, there is ZERO minimum balance requirement. For branch-based accounts, the minimum balance is ₹2,500 for non-metro branches and ₹5,000 for metro locations.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-q">How does SuviScore work? <span>+</span></div>
+          <div class="faq-a">SuviScore is our proprietary financial health index ranging from 0 to 100. It's calculated based on your savings rate, spending patterns, debt-to-income ratio, investment consistency, and bill payment history. A score above 75 is considered "Good Financial Health."</div>
+        </div>
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-q">Is my money safe with Suvidha Bank? <span>+</span></div>
+          <div class="faq-a">Absolutely. Suvidha Bank is regulated by the Reserve Bank of India (RBI) and your deposits are insured by DICGC up to ₹5 Lakhs per depositor. We use 256-bit SSL encryption and bank-grade security for all transactions.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-q">How quickly can I get a personal loan approved? <span>+</span></div>
+          <div class="faq-a">For existing customers with good SuviScore, pre-approved personal loans can be disbursed in under 2 hours. For new customers, approval typically takes 4–24 hours depending on documentation and credit check.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFAQ(this)">
+          <div class="faq-q">What are the charges for NEFT/RTGS/IMPS transfers? <span>+</span></div>
+          <div class="faq-a">All NEFT, RTGS, and IMPS transactions done via net banking or mobile app are completely FREE for Suvidha Bank account holders, regardless of the amount. This includes unlimited transactions per day.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════ CONTACT PAGE ══════════════════════ -->
+<div id="page-contact" class="page">
+  <section class="section">
+    <div class="container">
+      <div class="badge">CONTACT US</div>
+      <h2 class="section-title">Get in <span class="teal">Touch</span></h2>
+      <p class="section-sub">We'd love to hear from you — whether it's a question, feedback, or a partnership enquiry.</p>
+      <div style="border-radius:16px;overflow:hidden;margin-bottom:48px;height:200px;position:relative;">
+        <img src="https://images.unsplash.com/photo-1529253355930-ddbe423a2ac7?w=1200&q=80" alt="Mumbai financial district Bandra Kurla Complex" style="width:100%;height:100%;object-fit:cover;object-position:center 60%;">
+        <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,22,40,0.82) 0%,rgba(10,22,40,0.1) 70%);display:flex;align-items:center;padding:36px;">
+          <div>
+            <div class="tag" style="margin-bottom:8px;">HEAD OFFICE</div>
+            <h3 style="font-size:20px;font-family:'Playfair Display',serif;">Bandra Kurla Complex, <span class="teal">Mumbai</span></h3>
+            <p style="font-size:13px;color:rgba(255,255,255,0.6);margin-top:6px;">Maharashtra's financial heart — home to Suvidha Bank's corporate headquarters.</p>
+          </div>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <div>
+          <h3 style="margin-bottom:20px;">Send us a Message</h3>
+          <div class="contact-form">
+            <input type="text" placeholder="Your Full Name">
+            <input type="email" placeholder="Email Address">
+            <input type="tel" placeholder="Mobile Number">
+            <select style="width:100%;padding:13px 16px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:10px;color:var(--white);font-family:'DM Sans',sans-serif;font-size:14px;outline:none;margin-bottom:14px;">
+              <option>Select Query Type</option>
+              <option>Account Opening</option>
+              <option>Loan Enquiry</option>
+              <option>Cards</option>
+              <option>Technical Issue</option>
+              <option>Feedback</option>
+              <option>Career Enquiry</option>
+            </select>
+            <textarea placeholder="Write your message here..."></textarea>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="showSuccess('Message sent successfully! We will respond within 4 hours.')">📤 Send Message</button>
+          </div>
+        </div>
+        <div>
+          <h3 style="margin-bottom:20px;">Contact Information</h3>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">🏢</div>
+            <div><h4>Head Office</h4><p>Suvidha Bank Tower, Bandra Kurla Complex, Mumbai – 400 051, Maharashtra</p></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📞</div>
+            <div><h4>Customer Care</h4><p>1800-XXX-XXXX (Toll Free, 24×7)</p></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📧</div>
+            <div><h4>Email</h4><p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="9cefe9ececf3eee8dcefe9eaf5f8f4fdfefdf2f7b2f5f2">[email&#160;protected]</a><br><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="0764667562627574477472716e636f666566696c296e69">[email&#160;protected]</a></p></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-info-icon">🌐</div>
+            <div><h4>Social Media</h4><p>@SuvidhaBank on Twitter, LinkedIn, Instagram, Facebook</p></div>
+          </div>
+          <div style="margin-top:28px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:20px;">
+            <h4 style="margin-bottom:14px;">Grievance Redressal</h4>
+            <p style="font-size:13px;color:var(--gray);">If unsatisfied with our response, escalate to our Grievance Officer at <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="9cfbeef5f9eafdf2fff9dcefe9eaf5f8f4fdfefdf2f7b2f5f2">[email&#160;protected]</a> or contact the RBI Banking Ombudsman.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════ FOOTER ══════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom:0;cursor:default;">
+          <div class="logo-icon">S</div>
+          <span>Suvidha Bank</span>
+        </div>
+        <p>Smart Banking for a Smarter India. Regulated by the Reserve Bank of India. DICGC insured deposits up to ₹5 Lakhs.</p>
+        <div class="footer-social">
+          <button class="social-btn">𝕏</button>
+          <button class="social-btn">in</button>
+          <button class="social-btn">📘</button>
+          <button class="social-btn">📸</button>
+          <button class="social-btn">▶</button>
+        </div>
+        <div class="rbi-badge">🏛️ RBI Regulated | License No. SUVI/2010/001</div>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <a onclick="navigate('accounts')">Savings Accounts</a>
+        <a onclick="navigate('accounts')">Current Accounts</a>
+        <a onclick="navigate('loans')">Home Loans</a>
+        <a onclick="navigate('loans')">Personal Loans</a>
+        <a onclick="navigate('cards')">Credit Cards</a>
+        <a onclick="navigate('forex')">Forex Services</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a onclick="navigate('about')">About Us</a>
+        <a onclick="showSuccess('Careers page — 45 open positions!')">Careers</a>
+        <a onclick="showSuccess('Investor Relations — Annual Report 2024 available')">Investor Relations</a>
+        <a onclick="showSuccess('Press & Media Kit')">Press & Media</a>
+        <a onclick="showSuccess('CSR Initiatives — Suvidha Foundation')">CSR</a>
+        <a onclick="navigate('contact')">Contact Us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a onclick="showSuccess('Privacy Policy — opens in new page')">Privacy Policy</a>
+        <a onclick="showSuccess('Terms & Conditions')">Terms & Conditions</a>
+        <a onclick="showSuccess('Cookie Policy')">Cookie Policy</a>
+        <a onclick="showSuccess('PMLA Policy')">PMLA Policy</a>
+        <a onclick="showSuccess('Grievance Policy')">Grievance Policy</a>
+        <a onclick="showSuccess('Fair Practices Code')">Fair Practices Code</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Suvidha Bank Ltd. All rights reserved. | CIN: L65110MH2010PLC234567</p>
+      <div class="footer-bottom-links">
+        <a>Sitemap</a>
+        <a>Accessibility</a>
+        <a>Security</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════ NET BANKING OVERLAY ══════════════════════ -->
+<div class="netbank-overlay" id="netbankOverlay">
+  <div class="netbank-inner">
+    <div class="netbank-header">
+      <div class="netbank-user">
+        <div class="nb-avatar">P</div>
+        <div>
+          <div style="font-weight:600;">Priya Sharma</div>
+          <div style="font-size:12px;color:var(--gray);">A/C: SUVI0000123456 | Last Login: Today 9:42 AM</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div style="background:rgba(0,201,167,0.1);border:1px solid rgba(0,201,167,0.2);border-radius:8px;padding:6px 12px;font-size:12px;color:var(--teal);">● Session Active</div>
+        <button class="nb-close" onclick="closeNetBank()">✕ Logout</button>
+      </div>
+    </div>
+    <div class="netbank-grid">
+      <div class="nb-sidebar">
+        <div class="nb-nav-item active" onclick="switchNBPanel('overview',this)">🏠 Account Overview</div>
+        <div class="nb-nav-item" onclick="switchNBPanel('transfer',this)">📤 Fund Transfer</div>
+        <div class="nb-nav-item" onclick="switchNBPanel('bills',this)">💡 Pay Bills</div>
+        <div class="nb-nav-item" onclick="switchNBPanel('cards',this)">💳 Card Management</div>
+        <div class="nb-nav-item" onclick="switchNBPanel('statements',this)">📋 Statements</div>
+        <div class="nb-nav-item" onclick="switchNBPanel('invest',this)">📈 Investments</div>
+        <div class="nb-nav-item" onclick="switchNBPanel('profile',this)">👤 Profile</div>
+      </div>
+      <div>
+        <!-- Overview -->
+        <div class="nb-panel active" id="nb-overview">
+          <div class="nb-balance-card">
+            <div class="nb-bal-main">
+              <p style="font-size:12px;color:rgba(255,255,255,0.5);">Available Balance</p>
+              <h1>₹2,84,560.50</h1>
+              <p style="font-size:12px;color:var(--teal);margin-top:6px;">↑ ₹12,400 this month</p>
+            </div>
+            <div class="nb-bal-account">
+              <p>Account Number</p>
+              <h4>SUVI 0000 1234 56</h4>
+              <p style="margin-top:8px;">IFSC Code</p>
+              <h4>SUVI0000001</h4>
+            </div>
+          </div>
+          <div class="nb-quick-actions">
+            <div class="nb-qa" onclick="switchNBPanel('transfer',this)">
+              <div class="nb-qa-icon">📤</div>
+              <p>Transfer Money</p>
+            </div>
+            <div class="nb-qa" onclick="switchNBPanel('bills',this)">
+              <div class="nb-qa-icon">💡</div>
+              <p>Pay Bills</p>
+            </div>
+            <div class="nb-qa" onclick="showSuccess('UPI QR Code generated!')">
+              <div class="nb-qa-icon">📲</div>
+              <p>Show UPI QR</p>
+            </div>
+            <div class="nb-qa" onclick="showSuccess('Mini statement downloaded!')">
+              <div class="nb-qa-icon">📋</div>
+              <p>Mini Statement</p>
+            </div>
+          </div>
+          <div class="nb-sections">
+            <div class="nb-section-card">
+              <h3>Recent Transactions <span style="font-size:12px;color:var(--teal);cursor:pointer;" onclick="switchNBPanel('statements',this)">View All →</span></h3>
+              <div class="nb-txn"><div><p>Swiggy Order</p><small>Food • 12:34 PM Today</small></div><span class="dr">−₹340</span></div>
+              <div class="nb-txn"><div><p>Salary Credit</p><small>HDFC Payroll • Yesterday</small></div><span class="cr">+₹85,000</span></div>
+              <div class="nb-txn"><div><p>Rent Transfer</p><small>IMPS • 1st Dec</small></div><span class="dr">−₹22,000</span></div>
+              <div class="nb-txn"><div><p>LIC Premium</p><small>Auto Debit • 28th Nov</small></div><span class="dr">−₹4,250</span></div>
+              <div class="nb-txn"><div><p>Freelance Payment</p><small>NEFT • 25th Nov</small></div><span class="cr">+₹15,000</span></div>
+            </div>
+            <div class="nb-section-card">
+              <h3>Expense Chart</h3>
+              <canvas id="nbChart" height="200"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transfer -->
+        <div class="nb-panel" id="nb-transfer">
+          <h3 style="margin-bottom:24px;font-size:20px;">Fund Transfer</h3>
+          <div class="transfer-form" id="transferForm">
+            <div style="display:flex;gap:12px;margin-bottom:20px;">
+              <button class="btn btn-primary btn-sm" id="t-neft">NEFT</button>
+              <button class="btn btn-outline btn-sm" id="t-imps" onclick="selectTransferMode('imps',this)">IMPS</button>
+              <button class="btn btn-outline btn-sm" id="t-rtgs" onclick="selectTransferMode('rtgs',this)">RTGS</button>
+              <button class="btn btn-outline btn-sm" id="t-upi" onclick="selectTransferMode('upi',this)">UPI</button>
+            </div>
+            <div class="form-group"><label>Beneficiary Account Number</label><input type="text" placeholder="Enter account number"></div>
+            <div class="form-group"><label>Beneficiary Name</label><input type="text" placeholder="Full name of beneficiary"></div>
+            <div class="form-group"><label>IFSC Code</label><input type="text" placeholder="e.g. HDFC0001234"></div>
+            <div class="form-group"><label>Amount (₹)</label><input type="number" placeholder="Enter transfer amount"></div>
+            <div class="form-group"><label>Remarks (Optional)</label><input type="text" placeholder="e.g. Rent payment"></div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="doTransfer()">🔐 Confirm Transfer</button>
+            <p style="font-size:11px;color:var(--gray);margin-top:10px;text-align:center;">OTP will be sent to your registered mobile number</p>
+          </div>
+          <div class="transfer-success" id="transferSuccess">
+            <div class="tick">✅</div>
+            <h2>Transfer Successful!</h2>
+            <p style="color:var(--gray);">₹10,000 transferred to HDFC Bank successfully via NEFT.</p>
+            <p style="font-size:12px;color:var(--gray);margin-top:8px;">Reference No: SUVI2412010089</p>
+            <button class="btn btn-outline" style="margin-top:20px;" onclick="resetTransfer()">Make Another Transfer</button>
+          </div>
+        </div>
+
+        <!-- Bills -->
+        <div class="nb-panel" id="nb-bills">
+          <h3 style="margin-bottom:24px;font-size:20px;">Pay Bills</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:28px;">
+            <div class="nb-qa" onclick="showSuccess('Electricity bill payment — MSEB selected')"><div class="nb-qa-icon">⚡</div><p>Electricity</p></div>
+            <div class="nb-qa" onclick="showSuccess('Gas bill payment form')"><div class="nb-qa-icon">🔥</div><p>Gas / PNG</p></div>
+            <div class="nb-qa" onclick="showSuccess('Mobile recharge')"><div class="nb-qa-icon">📱</div><p>Mobile</p></div>
+            <div class="nb-qa" onclick="showSuccess('Broadband bill payment')"><div class="nb-qa-icon">🌐</div><p>Broadband</p></div>
+            <div class="nb-qa" onclick="showSuccess('DTH recharge')"><div class="nb-qa-icon">📡</div><p>DTH</p></div>
+            <div class="nb-qa" onclick="showSuccess('LIC Premium payment')"><div class="nb-qa-icon">🛡️</div><p>Insurance</p></div>
+            <div class="nb-qa" onclick="showSuccess('Municipal tax payment')"><div class="nb-qa-icon">🏛️</div><p>Municipal Tax</p></div>
+            <div class="nb-qa" onclick="showSuccess('Credit card payment')"><div class="nb-qa-icon">💳</div><p>Credit Card</p></div>
+          </div>
+          <div class="info-box">
+            <h4>Scheduled Payments</h4>
+            <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:13px;border-bottom:1px solid rgba(255,255,255,0.06);"><span>MSEB Electricity</span><span class="teal">₹2,200 · Auto · 10th</span></div>
+            <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:13px;"><span>Jio Broadband</span><span class="teal">₹999 · Auto · 15th</span></div>
+          </div>
+        </div>
+
+        <!-- Cards -->
+        <div class="nb-panel" id="nb-cards">
+          <h3 style="margin-bottom:24px;font-size:20px;">Card Management</h3>
+          <div class="grid-2">
+            <div>
+              <div class="bank-card bank-card-1" style="min-height:160px;">
+                <div><div class="bc-chip"></div></div>
+                <div><div class="bc-num">4512 •••• •••• 8432</div><div class="bc-name" style="margin-top:8px;">Priya Sharma</div><div class="bc-expiry">09/28 | VISA Platinum</div></div>
+              </div>
+              <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+                <button class="btn btn-outline btn-sm" onclick="showSuccess('Card blocked temporarily!')">🔒 Block Card</button>
+                <button class="btn btn-outline btn-sm" onclick="showSuccess('PIN reset link sent to your mobile!')">🔑 Reset PIN</button>
+                <button class="btn btn-outline btn-sm" onclick="showSuccess('Card limits updated!')">⚙️ Set Limits</button>
+              </div>
+            </div>
+            <div class="card">
+              <h4 style="margin-bottom:14px;">Card Controls</h4>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:13px;"><span>Online Transactions</span><div style="width:40px;height:22px;background:var(--teal);border-radius:11px;cursor:pointer;display:flex;align-items:center;padding:2px;"><div style="width:18px;height:18px;background:white;border-radius:9px;margin-left:auto;"></div></div></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:13px;"><span>International Usage</span><div style="width:40px;height:22px;background:rgba(255,255,255,0.15);border-radius:11px;cursor:pointer;display:flex;align-items:center;padding:2px;"><div style="width:18px;height:18px;background:white;border-radius:9px;"></div></div></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:13px;"><span>Contactless Pay</span><div style="width:40px;height:22px;background:var(--teal);border-radius:11px;cursor:pointer;display:flex;align-items:center;padding:2px;"><div style="width:18px;height:18px;background:white;border-radius:9px;margin-left:auto;"></div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Statements -->
+        <div class="nb-panel" id="nb-statements">
+          <h3 style="margin-bottom:24px;font-size:20px;">Account Statements</h3>
+          <div style="display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="showSuccess('Statement downloaded: Last 3 months')">Last 3 Months</button>
+            <button class="btn btn-outline btn-sm" onclick="showSuccess('Statement downloaded: Last 6 months')">Last 6 Months</button>
+            <button class="btn btn-outline btn-sm" onclick="showSuccess('Statement downloaded: Last 1 year')">Last 1 Year</button>
+          </div>
+          <div class="nb-section-card">
+            <h3>December 2024</h3>
+            <div class="nb-txn"><div><p>Swiggy Order</p><small>2 Dec 2024</small></div><span class="dr">−₹340</span></div>
+            <div class="nb-txn"><div><p>Salary Credit</p><small>1 Dec 2024</small></div><span class="cr">+₹85,000</span></div>
+            <div class="nb-txn"><div><p>Rent Transfer</p><small>1 Dec 2024</small></div><span class="dr">−₹22,000</span></div>
+            <div class="nb-txn"><div><p>Amazon Order</p><small>30 Nov 2024</small></div><span class="dr">−₹2,499</span></div>
+            <div class="nb-txn"><div><p>LIC Premium</p><small>28 Nov 2024</small></div><span class="dr">−₹4,250</span></div>
+            <div class="nb-txn"><div><p>Freelance Payment</p><small>25 Nov 2024</small></div><span class="cr">+₹15,000</span></div>
+          </div>
+        </div>
+
+        <!-- Invest -->
+        <div class="nb-panel" id="nb-invest">
+          <h3 style="margin-bottom:24px;font-size:20px;">Investments</h3>
+          <div class="grid-2" style="margin-bottom:24px;">
+            <div class="feat-card" onclick="showSuccess('Fixed Deposit — Opening FD booking form')"><div class="feat-card-icon">🏦</div><h3>Fixed Deposit</h3><p>Up to 7.5% p.a. Flexible tenure from 7 days to 10 years.</p></div>
+            <div class="feat-card" onclick="showSuccess('Mutual Funds — 500+ funds to choose from')"><div class="feat-card-icon">📈</div><h3>Mutual Funds</h3><p>Invest in top-rated funds. SIP starting ₹500/month.</p></div>
+            <div class="feat-card" onclick="showSuccess('Gold investment — Digital Gold via Suvidha')"><div class="feat-card-icon">🪙</div><h3>Digital Gold</h3><p>Buy 24K gold starting ₹10. Sell anytime.</p></div>
+            <div class="feat-card" onclick="showSuccess('NPS — National Pension Scheme enrollment')"><div class="feat-card-icon">🎯</div><h3>NPS</h3><p>Plan for retirement. Tax benefit under 80CCD.</p></div>
+          </div>
+        </div>
+
+        <!-- Profile -->
+        <div class="nb-panel" id="nb-profile">
+          <h3 style="margin-bottom:24px;font-size:20px;">Profile Settings</h3>
+          <div class="grid-2">
+            <div class="card">
+              <div style="display:flex;gap:14px;align-items:center;margin-bottom:20px;">
+                <div class="nb-avatar" style="width:60px;height:60px;font-size:24px;">P</div>
+                <div><h3>Priya Sharma</h3><p style="font-size:12px;color:var(--teal)">Premium Account</p></div>
+              </div>
+              <div style="font-size:13px;color:var(--gray);">
+                <p style="margin-bottom:8px;">📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a6d6d4cfdfc788d5cec7d4cbc7e6c1cbc7cfca88c5c9cb">[email&#160;protected]</a></p>
+                <p style="margin-bottom:8px;">📞 +91 98765 43210</p>
+                <p style="margin-bottom:8px;">📍 Mumbai, Maharashtra</p>
+                <p>🎂 DOB: 15 Aug 1990</p>
+              </div>
+              <button class="btn btn-outline btn-sm" style="margin-top:16px;" onclick="showSuccess('Profile updated!')">Edit Profile</button>
+            </div>
+            <div class="card">
+              <h4 style="margin-bottom:16px;">Security Settings</h4>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:13px;"><span>Biometric Login</span><span class="teal">Enabled</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06);font-size:13px;"><span>2FA Authentication</span><span class="teal">Enabled</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:13px;"><span>Transaction OTP</span><span class="teal">Active</span></div>
+              <button class="btn btn-outline btn-sm" style="margin-top:16px;" onclick="showSuccess('Password changed successfully!')">Change Password</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHAT WIDGET -->
+<button class="chat-fab" onclick="toggleChat()">💬</button>
+<div class="chat-popup" id="chatPopup">
+  <div class="chat-header"><h4>Suvi AI Assistant</h4><span onclick="toggleChat()">✕</span></div>
+  <div class="chat-body" id="chatBody">
+    <div class="chat-msg bot">Hi! 👋 I'm Suvi, your AI banking assistant. How can I help you today?</div>
+    <div class="chat-msg bot">You can ask me about your balance, transactions, loans, or any banking question!</div>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="Type a message..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<!-- SUCCESS TOAST -->
+<div id="toast" style="display:none;position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--teal),var(--teal2));color:var(--navy);padding:14px 28px;border-radius:50px;font-weight:600;font-size:14px;z-index:9999;box-shadow:0 8px 24px rgba(0,201,167,0.4);max-width:90vw;text-align:center;"></div>
+
+<script>
+// ── NAVIGATION ──
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-links li a').forEach(a => a.classList.remove('active'));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.getElementById('navLinks').classList.remove('open');
+  // init charts when needed
+  if(page === 'tools') initToolCharts();
+  if(page === 'home') {}
+}
+
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// ── ACCOUNT TABS ──
+function switchAccount(type, el) {
+  document.querySelectorAll('.account-detail').forEach(d => d.classList.remove('active'));
+  document.querySelectorAll('.account-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('acc-' + type).classList.add('active');
+  if (el) el.classList.add('active');
+}
+
+// ── LOAN TABS ──
+function switchLoan(type, el) {
+  document.querySelectorAll('.loan-content').forEach(d => d.classList.remove('active'));
+  document.querySelectorAll('.loan-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('loan-' + type).classList.add('active');
+  if (el) el.classList.add('active');
+}
+
+// ── EMI CALCULATOR ──
+function calcEMI(prefix) {
+  const configs = {
+    hl: { amtMax: 500, rateBase: 8, rateDivisor: 10, tenureType: 'years' },
+    pl: { amtMax: 40, rateBase: 10, rateDivisor: 10, tenureType: 'months' },
+    cl: { amtMax: 200, rateBase: 8, rateDivisor: 10, tenureType: 'months' },
+    el: { amtMax: 150, rateBase: 8, rateDivisor: 10, tenureType: 'months' }
+  };
+  const cfg = configs[prefix];
+  const amtEl = document.getElementById(prefix + '-amt');
+  const rateEl = document.getElementById(prefix + '-rate');
+  const tenEl = document.getElementById(prefix + '-ten');
+
+  if (!amtEl) return;
+
+  const amtLakhs = parseFloat(amtEl.value);
+  const rateRaw = parseFloat(rateEl.value);
+  const tenRaw = parseFloat(tenEl.value);
+
+  let rate = rateRaw / 10;
+  let tenureMonths = (prefix === 'hl') ? tenRaw * 12 : tenRaw;
+  let principal = amtLakhs * 100000;
+
+  const mRate = rate / 12 / 100;
+  const emi = principal * mRate * Math.pow(1 + mRate, tenureMonths) / (Math.pow(1 + mRate, tenureMonths) - 1);
+  const total = emi * tenureMonths;
+  const interest = total - principal;
+
+  document.getElementById(prefix + '-amt-disp').textContent = '₹' + amtLakhs + (prefix === 'hl' ? ' Lakhs' : ' Lakhs');
+  document.getElementById(prefix + '-rate-disp').textContent = rate.toFixed(1) + '%';
+  document.getElementById(prefix + '-ten-disp').textContent = prefix === 'hl' ? tenRaw + ' Years' : tenRaw + ' Months';
+  document.getElementById(prefix + '-emi').textContent = '₹' + Math.round(emi).toLocaleString('en-IN');
+  if (document.getElementById(prefix + '-principal')) document.getElementById(prefix + '-principal').textContent = '₹' + Math.round(principal).toLocaleString('en-IN');
+  if (document.getElementById(prefix + '-interest')) document.getElementById(prefix + '-interest').textContent = '₹' + Math.round(interest).toLocaleString('en-IN');
+  if (document.getElementById(prefix + '-total')) document.getElementById(prefix + '-total').textContent = '₹' + Math.round(total).toLocaleString('en-IN');
+}
+
+// ── NET BANKING ──
+function openNetBank() {
+  document.getElementById('netbankOverlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+  setTimeout(initNBChart, 100);
+}
+function closeNetBank() {
+  document.getElementById('netbankOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+function switchNBPanel(panel, el) {
+  document.querySelectorAll('.nb-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nb-nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('nb-' + panel).classList.add('active');
+  if (el) el.classList.add('active');
+  else {
+    // activate the sidebar item by matching text
+    document.querySelectorAll('.nb-nav-item').forEach(n => {
+      if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'" + panel + "'")) n.classList.add('active');
+    });
+  }
+}
+
+let nbChartInst = null;
+function initNBChart() {
+  const ctx = document.getElementById('nbChart');
+  if (!ctx) return;
+  if (nbChartInst) nbChartInst.destroy();
+  nbChartInst = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Food', 'Rent', 'Shopping', 'Travel', 'Bills'],
+      datasets: [{ data: [8000, 22000, 6000, 4000, 5000], backgroundColor: ['#FF6B6B','#00C9A7','#F5A623','#4ECDC4','#45B7D1'], borderWidth: 0 }]
+    },
+    options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { color: '#8A9BB5', font: { size: 11 } } } } }
+  });
+}
+
+function selectTransferMode(m, el) {
+  document.querySelectorAll('#nb-transfer .btn').forEach(b => { b.className = 'btn btn-outline btn-sm'; });
+  if (el) el.className = 'btn btn-primary btn-sm';
+}
+function doTransfer() {
+  document.getElementById('transferForm').style.display = 'none';
+  document.getElementById('transferSuccess').style.display = 'block';
+}
+function resetTransfer() {
+  document.getElementById('transferForm').style.display = 'block';
+  document.getElementById('transferSuccess').style.display = 'none';
+}
+
+// ── SMART TOOLS ──
+function switchTool(t, el) {
+  document.querySelectorAll('.tool-content').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.tool-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('tool-' + t).classList.add('active');
+  if (el) el.classList.add('active');
+  if (t === 'tracker') setTimeout(initTrackerChart, 100);
+  if (t === 'score') setTimeout(initGauge, 100);
+}
+
+let gaugeInst = null;
+function initGauge() {
+  const ctx = document.getElementById('gaugeChart');
+  if (!ctx) return;
+  if (gaugeInst) gaugeInst.destroy();
+  const score = 74;
+  gaugeInst = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      datasets: [{
+        data: [score, 100 - score],
+        backgroundColor: ['#00C9A7', 'rgba(255,255,255,0.06)'],
+        borderWidth: 0,
+        circumference: 270,
+        rotation: -135
+      }]
+    },
+    options: {
+      responsive: false,
+      cutout: '78%',
+      plugins: { legend: { display: false }, tooltip: { enabled: false } }
+    }
+  });
+}
+
+let trackerInst = null;
+function initTrackerChart() {
+  updateTracker();
+}
+function updateTracker() {
+  const food = parseFloat(document.getElementById('t-food')?.value) || 0;
+  const rent = parseFloat(document.getElementById('t-rent')?.value) || 0;
+  const shop = parseFloat(document.getElementById('t-shop')?.value) || 0;
+  const travel = parseFloat(document.getElementById('t-travel')?.value) || 0;
+  const bills = parseFloat(document.getElementById('t-bills')?.value) || 0;
+  const health = parseFloat(document.getElementById('t-health')?.value) || 0;
+  const other = parseFloat(document.getElementById('t-other')?.value) || 0;
+  const total = food + rent + shop + travel + bills + health + other;
+  const el = document.getElementById('tracker-total-disp');
+  if (el) el.textContent = '₹' + total.toLocaleString('en-IN');
+
+  const ctx = document.getElementById('trackerChart');
+  if (!ctx) return;
+  if (trackerInst) trackerInst.destroy();
+  trackerInst = new Chart(ctx, {
+    type: 'pie',
+    data: {
+      labels: ['Food', 'Rent', 'Shopping', 'Travel', 'Bills', 'Health', 'Others'],
+      datasets: [{ data: [food, rent, shop, travel, bills, health, other], backgroundColor: ['#FF6B6B','#00C9A7','#F5A623','#4ECDC4','#45B7D1','#96CEB4','#DDA0DD'], borderWidth: 0 }]
+    },
+    options: { responsive: true, plugins: { legend: { position: 'bottom', labels: { color: '#8A9BB5', font: { size: 11 } } } } }
+  });
+}
+
+function calcGhar() {
+  const inc = parseFloat(document.getElementById('gh-income')?.value) || 0;
+  document.getElementById('gh-needs').textContent = '₹' + Math.round(inc * 0.5).toLocaleString('en-IN');
+  document.getElementById('gh-wants').textContent = '₹' + Math.round(inc * 0.3).toLocaleString('en-IN');
+  document.getElementById('gh-savings').textContent = '₹' + Math.round(inc * 0.2).toLocaleString('en-IN');
+}
+
+function initToolCharts() {
+  setTimeout(initGauge, 100);
+}
+
+// ── FAQ ──
+function toggleFAQ(el) { el.classList.toggle('open'); }
+
+// ── CHAT ──
+function toggleChat() {
+  document.getElementById('chatPopup').classList.toggle('open');
+}
+const chatReplies = [
+  "Your current balance is ₹2,84,560.50. Would you like to make a transfer?",
+  "I can help you apply for a personal loan. Interest rates start from 10.75% p.a. Shall I proceed?",
+  "Your last 5 transactions have been processed successfully.",
+  "To check your SuviScore, go to Smart Tools > SuviScore. Your current score is 74/100.",
+  "For branch locations near you, I can see 23 branches in Mumbai. Which area do you need?",
+  "Your credit card limit is ₹2,00,000. Current outstanding: ₹18,500. Due date: 15th Dec.",
+  "I've noted your query and will connect you with a human agent shortly."
+];
+let chatIdx = 0;
+function sendChat() {
+  const inp = document.getElementById('chatInput');
+  const body = document.getElementById('chatBody');
+  const msg = inp.value.trim();
+  if (!msg) return;
+  body.innerHTML += `<div class="chat-msg user">${msg}</div>`;
+  inp.value = '';
+  setTimeout(() => {
+    body.innerHTML += `<div class="chat-msg bot">${chatReplies[chatIdx % chatReplies.length]}</div>`;
+    chatIdx++;
+    body.scrollTop = body.scrollHeight;
+  }, 600);
+  body.scrollTop = body.scrollHeight;
+}
+
+// ── TOAST ──
+function showSuccess(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = '✅ ' + msg;
+  t.style.display = 'block';
+  setTimeout(() => { t.style.display = 'none'; }, 3500);
+}
+
+// ── INIT ──
+window.addEventListener('load', () => {
+  calcEMI('hl'); calcEMI('pl'); calcEMI('cl'); calcEMI('el');
+  calcGhar();
+  // Expose all functions globally to prevent "not defined" errors
+  window.navigate = navigate;
+  window.openNetBank = openNetBank;
+  window.closeNetBank = closeNetBank;
+  window.toggleMenu = toggleMenu;
+  window.switchAccount = switchAccount;
+  window.switchLoan = switchLoan;
+  window.switchNBPanel = switchNBPanel;
+  window.switchTool = switchTool;
+  window.calcEMI = calcEMI;
+  window.calcGhar = calcGhar;
+  window.updateTracker = updateTracker;
+  window.doTransfer = doTransfer;
+  window.resetTransfer = resetTransfer;
+  window.selectTransferMode = selectTransferMode;
+  window.toggleFAQ = toggleFAQ;
+  window.toggleChat = toggleChat;
+  window.sendChat = sendChat;
+  window.showSuccess = showSuccess;
+});
+</script>
+</body>
+</html>
